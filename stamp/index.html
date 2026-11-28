@@ -8,6 +8,7 @@ document.addEventListener("click", function (e) {
   if (!e.target.closest || location.hash === "#test") return;
   var label;
   if (e.target.closest('a[href*="ecpay.com.tw"]')) label = "按贊助：蓋好蓋滿";
+  else if (e.target.closest('a[href*="threads.com"]')) label = "追蹤脆：蓋好蓋滿";   // 11/29：結算的追蹤我的脆
   else if (e.target.closest(".siteMore")) label = "玩其他遊戲：蓋好蓋滿";   // 11/18：記下來，才知道多少人按
   else if (e.target.closest(".recGame")) label = "玩推薦：蓋好蓋滿→" + (e.target.closest(".recGame").getAttribute("data-rec") || "首頁");
   else {
@@ -22,9 +23,12 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 <style>
-.homeLink { position: absolute; top: calc(var(--u) * 6); left: calc(var(--u) * 16); padding: calc(var(--u) * 30) calc(var(--u) * 24);
-  font-family: var(--font); font-size: calc(var(--u) * 34); color: #6e5a4c; text-decoration: none; }
-.homeLink:focus-visible { outline: calc(var(--u) * 4) solid currentColor; border-radius: calc(var(--u) * 14); }
+/* 11/29 她說回首頁改明顯：奶油色實心膠囊＋遊戲色框和字（跟咖啡鈕同一套），原本只是左上角一行小字 */
+.homeLink { position: absolute; z-index: 5; top: calc(var(--u) * 22); left: calc(var(--u) * 22); padding: calc(var(--u) * 10) calc(var(--u) * 28) calc(var(--u) * 10) calc(var(--u) * 20);
+  font-family: var(--font); font-size: calc(var(--u) * 32); line-height: 1.3; color: #6e5a4c; text-decoration: none; white-space: nowrap;
+  background: #fff8ea; border: calc(var(--u) * 4) solid currentColor; border-radius: 999px; box-shadow: 0 calc(var(--u) * 5) 0 rgba(79, 58, 45, .3); }
+.homeLink:active { transform: translateY(calc(var(--u) * 3)); box-shadow: 0 calc(var(--u) * 2) 0 rgba(79, 58, 45, .3); }
+.homeLink:focus-visible { outline: calc(var(--u) * 4) solid currentColor; outline-offset: calc(var(--u) * 3); }
 /* 11/10：「玩其他遊戲」一律排在按鈕裡（結束畫面、分數卡、拼豆的作品畫面都一樣），不再浮在左上角 */
 .siteMore { display: inline-block; padding: calc(var(--u) * 12) calc(var(--u) * 28); border-radius: 999px; text-decoration: none;
   background: #6e5a4c; color: #fff8ea; font-family: var(--font); font-size: calc(var(--u) * 28); box-shadow: 0 calc(var(--u) * 4) 0 rgba(79, 58, 45, .25); }
@@ -154,7 +158,7 @@ body {
     <canvas id="cv" aria-label="看準時機蓋章的遊戲畫面"></canvas>
 
     <div id="startScreen" class="veil">
-      <a class="homeLink" href="../">‹ 回首頁</a>
+      <a class="homeLink" href="../">‹ 回遊戲首頁</a>
       <h1>蓋好蓋滿！</h1>
       <p class="tag">跟著旅遊貓環島集章</p>
       <img id="startArt" alt="揮手的旅遊貓和五枚縣市紀念章">
@@ -169,6 +173,7 @@ body {
     </div>
 
     <div id="endScreen" class="veil" hidden>
+      <a class="homeLink" href="../">‹ 回遊戲首頁</a>
       <div class="card">
         <p class="rank" id="rank"></p>
         <p class="score"><span id="final">0</span><small> 分</small></p>
@@ -182,7 +187,7 @@ body {
         <p class="src">資料：旅遊貓頻道影片</p>
       </div>
       <div class="row">
-        <button id="makeCard" class="btn alt">做分數卡</button>
+        <a id="followThreads" class="btn alt" href="https://www.threads.com/@daisy._.log" target="_blank" rel="noopener" aria-label="追蹤我的脆（Threads）" style="display:inline-block;text-decoration:none;text-align:center">追蹤我<svg class="thLogo" style="width:1em;height:1em;vertical-align:-.14em;margin-left:.14em" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.960-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.090-4.798-.31-.71-.873-1.3-1.634-1.750-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.140 1.704-3.730 1.790-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.740-1.752-2.964-.065-1.190.408-2.285 1.330-3.082.880-.760 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.020.142c-.126-.742-.375-1.332-.750-1.757-.513-.586-1.308-.883-2.359-.890h-.029c-.844 0-1.992.232-2.721 1.320L7.734 7.847c.980-1.454 2.568-2.256 4.478-2.256h.044c3.194.020 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.490.700 2.580 1.761 3.154 3.070.797 1.820.871 4.790-1.548 7.158-1.850 1.810-4.094 2.628-7.277 2.650Zm1.003-11.690c-.242 0-.487.007-.739.021-1.836.103-2.980.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.710a10.500 10.500 0 0 0-2.215-.221z"/></svg></a><button id="makeCard" class="btn alt" style="display:none" aria-hidden="true" tabindex="-1">做分數卡</button><!-- 11-29 結算鈕改追蹤脆，分數卡藏起來、程式先留著 -->
         <button id="again" class="btn">再玩一次</button>
       </div>
       <div class="signrow"><div class="endPair"><a class="coffee" href="https://p.ecpay.com.tw/463A54A" target="_blank" rel="noopener">☕ 請 Daisy 喝咖啡</a><a class="recGame" href="../"><img alt="" loading="lazy"><span class="recTxt"><small>玩下一款</small><b>玩其他遊戲</b></span></a></div><p class="sign">© 旅遊貓 TravelCat</p></div>
