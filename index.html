@@ -747,6 +747,7 @@ document.addEventListener("click", function (e) {
       <p class="feed-cap" id="feedCap" aria-live="polite">貓碗空空的…點一下碗，放飯囉！</p>
       <p class="feed-n" id="feedN" aria-live="polite"></p>
     </div>
+    <div class="marquee" aria-label="感謝贊助"><div class="marquee-track" id="thanks"></div></div>
     <div class="jar-box">
       <svg viewBox="0 0 120 140" aria-hidden="true">
         <defs><clipPath id="jarIn"><path d="M22 44 Q14 50 14 62 V118 Q14 130 28 130 H92 Q106 130 106 118 V62 Q106 50 98 44 Z"/></clipPath></defs>
@@ -770,7 +771,6 @@ document.addEventListener("click", function (e) {
         <div class="jar-bar"><i id="jarBar"></i></div>
       </div>
     </div>
-    <div class="marquee" aria-label="感謝贊助"><div class="marquee-track" id="thanks"></div></div>
     <script>
     // 贊助名單：有人贊助，她說暱稱和幾杯，就加一行 { name: "暱稱", cups: 幾杯 }；不想具名的 name 寫 ""。名單不放假名字。
     (function () {
