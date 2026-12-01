@@ -368,6 +368,75 @@ footer { margin-top: 30px; text-align: center; color: var(--soft); }
 /* 很窄的手機：上方列只留貓掌 */
 @media (max-width: 369px) { .tag-text { display: none; } }
 @media (prefers-reduced-motion: reduce) { .game { transition: none; } .game:hover { transform: none; } .knock.hit .bowl, .game.soon.hit .q, .plaque.wiggle, .plaque.wiggle .ear, .tag.boop .paw, .q.spin, .q.wobble, .plaque.twitch-l .ear, .plaque.twitch-r .ear { animation: none !important; } }
+
+/* ===== 12 月聖誕區（樣子 C） ===== */
+/* 名字牌右耳戴一頂毛氈聖誕帽 */
+.xhat { position: absolute; right: -8px; top: -50px; width: 74px; height: auto; transform: rotate(16deg); pointer-events: none; z-index: 2; filter: drop-shadow(0 3px 0 rgba(120, 30, 38, .25)); }
+.plaque.wiggle .xhat { animation: hatBob .6s ease; }
+@keyframes hatBob { 0%, 100% { transform: rotate(16deg); } 30% { transform: rotate(30deg) translateY(-3px); } 65% { transform: rotate(8deg); } }
+/* 聖誕區標題：跟「來玩吧！」同一種，兩邊放毛氈冬青 */
+.xm-title span { display: inline-flex; align-items: center; gap: 10px; }
+.xm-title .holly { width: 34px; height: 24px; flex: none; }
+.xm-title .holly.r { transform: scaleX(-1); }
+.xm-sub { margin: -6px 0 14px; text-align: center; font-size: 14px; color: var(--soft); }
+/* 聖誕卡片：圖和字的交界、左邊貼一段紅色紙膠帶（貼左上會蓋到聖誕樹封面的標題） */
+.game.xm { position: relative; overflow: visible; }
+.game.xm img { border-radius: 13px 13px 0 0; object-fit: cover; }
+.game.xm .info { position: relative; }
+.xm-tape { position: absolute; left: -8px; top: -17px; z-index: 2; padding: 3px 14px; transform: rotate(-8deg);
+  background: rgba(201, 64, 74, .92); color: #fff3d6; font-size: 14px; letter-spacing: .1em; box-shadow: 0 2px 4px rgba(79, 58, 45, .2);
+  -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px)); }
+.xm-tape::before, .xm-tape::after { content: ""; }
+/* 三角旗（C） */
+.bunting { position: relative; max-width: 560px; height: 44px; margin: -4px auto -14px; pointer-events: none; }
+.bunting svg { width: 100%; height: 100%; overflow: visible; }
+@media (max-width: 559px) {
+  .xhat { width: 60px; right: -6px; top: -42px; }
+  .xm-title .holly { width: 28px; height: 20px; }
+  .xm-sub { font-size: 13px; }
+  .xm-tape { font-size: 12.5px; padding: 2px 10px; left: -6px; top: -15px; }
+  .bunting { height: 36px; margin-bottom: -12px; }
+}
+@media (prefers-reduced-motion: reduce) { .plaque.wiggle .xhat { animation: none; } }
+.snowbank { position: relative; height: 64px; margin-top: 46px; }
+.snowbank > svg.drift { display: block; width: 100%; height: 100%; filter: drop-shadow(0 -2px 0 rgba(185, 157, 116, .35)); }
+/* 雪堆上的毛氈小屋、樹、雪人（11-24 她說加）：固定大小、用百分比擺，不跟著雪堆拉扁 */
+.snowbank .deco { position: absolute; height: auto; filter: drop-shadow(0 2px 0 rgba(120, 90, 60, .18)); }
+/* 電腦：左邊紅屋＋樹＋綠屋＋小樹，右邊橘屋＋雪人＋樹 */
+.deco.house { left: 6%; bottom: 30px; width: 74px; }
+.deco.tree1 { left: calc(6% + 78px); bottom: 34px; width: 40px; }
+.deco.house2 { left: calc(6% + 122px); bottom: 30px; width: 60px; }
+.deco.tree2 { left: calc(6% + 186px); bottom: 30px; width: 30px; }
+.deco.house3 { right: calc(6% + 106px); bottom: 30px; width: 64px; }
+.deco.snowman { right: calc(6% + 46px); bottom: 30px; width: 52px; }
+.deco.tree3 { right: 6%; bottom: 32px; width: 42px; }
+/* 手機：左邊紅屋＋綠屋＋樹，右邊雪人＋樹（橘屋和小樹不放，太擠） */
+@media (max-width: 559px) {
+  .snowbank { height: 44px; margin-top: 40px; }
+  .deco.house { left: 3%; bottom: 18px; width: 52px; }
+  .deco.house2 { left: calc(3% + 56px); bottom: 18px; width: 42px; }
+  .deco.tree1 { left: calc(3% + 100px); bottom: 20px; width: 28px; }
+  .deco.tree2, .deco.house3 { display: none; }
+  .deco.snowman { right: calc(3% + 34px); bottom: 18px; width: 40px; }
+  .deco.tree3 { right: 3%; bottom: 20px; width: 30px; }
+}
+.game.xq .knock-row { margin-top: auto; padding-top: 8px; }
+/* 慶祝燈條（12-01） */
+.party { position: relative; max-width: 360px; height: 92px; margin: 14px auto 4px; filter: drop-shadow(0 3px 0 #d2b27a); }
+.party-in { position: absolute; inset: 0; overflow: hidden; background: #fffaf0; border-radius: 12px; text-align: center;
+  -webkit-mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle 9px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 9px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; }
+.party-in::after { content: ""; position: absolute; inset: 4px 14px; border: 1.5px dashed #e2c58c; border-radius: 8px; pointer-events: none; }
+.party-num { display: flex; gap: 4px; justify-content: center; align-items: center; padding-top: 12px; }
+.party-num i { font-style: normal; width: 28px; height: 36px; line-height: 36px; border-radius: 6px; font-size: 25px; color: #fff3d6; background: linear-gradient(#b5363f 0 49%, #8f2730 49% 51%, #c9404a 51%); }
+.party-num i.c { width: auto; background: none; color: #8a6a4e; line-height: 44px; }
+.party-num em { font-style: normal; margin-left: 6px; font-size: 15px; color: #66503f; }
+.party-win { height: 28px; overflow: hidden; margin-top: 4px; }
+.party-track { transition: transform .55s cubic-bezier(.3, .7, .3, 1); }
+.party-track.jump { transition: none; }
+.party-track span { display: flex; align-items: center; justify-content: center; height: 28px; padding: 0 24px; font-size: 14.5px; color: #7a5236; white-space: nowrap; }
+.party-track b { font-weight: 400; color: #c9404a; margin: 0 .2em; }
+@media (prefers-reduced-motion: reduce) { .party *, .party-track { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
@@ -402,13 +471,23 @@ document.addEventListener("click", function (e) {
 
 <main>
   <header>
+    <div class="bunting" aria-hidden="true"><svg viewBox="0 0 560 44" preserveAspectRatio="none"><path d="M0 6 Q280 50 560 6" fill="none" stroke="#8a6a4e" stroke-width="2"/><path d="M14 9.09842734018983 L50 11.87569715994789 L32 36.48706225006886 Z" fill="#c9404a"/><path d="M20 12.59842734018983 L44 15.37569715994789 L32 29.48706225006886 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M58.3 12.497673378294259 L94.3 15.065646974163663 L76.3 39.78166017622896 Z" fill="#6f9a52"/><path d="M64.3 15.997673378294259 L88.3 18.565646974163663 L76.3 32.78166017622896 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M102.6 15.620554688216677 L138.6 17.821439960791977 L120.6 42.720997324504324 Z" fill="#fff3d6"/><path d="M108.6 19.12055468821668 L132.6 21.321439960791977 L120.6 35.720997324504324 Z" fill="none" stroke="#c9b48e" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M146.89999999999998 18.2751822260513 L182.89999999999998 19.973743241338173 L164.89999999999998 45.124462733694735 Z" fill="#d08a3c"/><path d="M152.89999999999998 21.7751822260513 L176.89999999999998 23.473743241338173 L164.89999999999998 38.124462733694735 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M191.2 20.298439340985137 L227.2 21.39030605834084 L209.2 46.84437269966299 Z" fill="#c9404a"/><path d="M197.2 23.798439340985137 L221.2 24.89030605834084 L209.2 39.84437269966299 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M235.5 21.56600466603998 L271.5 21.984086075697277 L253.5 47.775045370868625 Z" fill="#6f9a52"/><path d="M241.5 25.06600466603998 L265.5 25.484086075697277 L253.5 40.775045370868625 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M279.79999999999995 21.999991187854135 L315.79999999999995 21.718597795396764 L297.79999999999995 47.85929449162545 Z" fill="#fff3d6"/><path d="M285.79999999999995 25.499991187854135 L309.79999999999995 25.218597795396764 L297.79999999999995 40.85929449162545 Z" fill="none" stroke="#c9b48e" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M324.09999999999997 21.57373210405049 L360.09999999999997 20.61015445102688 L342.09999999999997 47.09194327753868 Z" fill="#d08a3c"/><path d="M330.09999999999997 25.07373210405049 L354.09999999999997 24.11015445102688 L342.09999999999997 40.09194327753868 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M368.4 20.313419395665058 L404.4 18.72686562232063 L386.4 45.52014250899285 Z" fill="#c9404a"/><path d="M374.4 23.813419395665058 L398.4 22.22686562232063 L386.4 38.52014250899285 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M412.7 18.296494430663373 L448.7 16.18445216347463 L430.7 43.240473297069 Z" fill="#6f9a52"/><path d="M418.7 21.796494430663373 L442.7 19.68445216347463 L430.7 36.240473297069 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M457 15.646889489767794 L493 13.139135601794804 L475 40.3930125457813 Z" fill="#fff3d6"/><path d="M463 19.146889489767794 L487 16.639135601794806 L475 33.3930125457813 Z" fill="none" stroke="#c9b48e" stroke-width="1.3" stroke-dasharray="3 2.5"/><path d="M501.29999999999995 12.527412604529507 L537.3 9.7780389257708 L519.3 37.15272576515015 Z" fill="#d08a3c"/><path d="M507.29999999999995 16.02741260452951 L531.3 13.2780389257708 L519.3 30.15272576515015 Z" fill="none" stroke="rgba(255,243,214,.75)" stroke-width="1.3" stroke-dasharray="3 2.5"/></svg></div>
     <div class="plaque" id="plaque" role="button" tabindex="0" aria-label="摸摸貓耳朵">
-      <span class="ear l" aria-hidden="true"></span><span class="ear r" aria-hidden="true"></span>
+      <svg class="xhat" viewBox="0 0 80 70" aria-hidden="true">
+  <path d="M10 52 C14 30 30 10 52 8 C62 7 70 14 72 24 C64 20 58 22 56 30 C54 38 58 46 62 52 Z" fill="#c9404a"/>
+  <path d="M20 46 C26 30 38 18 52 15" fill="none" stroke="#fff3d6" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/>
+  <rect x="4" y="47" width="64" height="15" rx="7.5" fill="#fff3d6"/>
+  <rect x="8" y="51" width="56" height="7" rx="3.5" fill="none" stroke="#d9c7a6" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+  <circle cx="72" cy="26" r="8" fill="#fff3d6"/>
+  <circle cx="72" cy="26" r="4.5" fill="none" stroke="#d9c7a6" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+</svg><span class="ear l" aria-hidden="true"></span><span class="ear r" aria-hidden="true"></span>
       <h1>Daisy的遊戲室</h1>
       <span class="meow-bubble" id="meowBubble" aria-hidden="true">喵～</span>
     </div>
     <p>點了就能玩，不用登入，手機電腦都能玩！</p>
+    <div class="party" id="party" style="visibility:hidden"><div class="party-in"><div class="party-num" id="partyNum"></div><div class="party-win"><div class="party-track" id="partyTrack"></div></div></div></div>
   </header>
+
 
   <h2 class="soon-title play-title"><span>來玩吧！</span></h2>
   <div class="games">
@@ -640,19 +719,76 @@ document.addEventListener("click", function (e) {
     </a>
   </div>
 
+  <h2 class="soon-title xm-title"><span><svg class="holly l" viewBox="0 0 34 24" aria-hidden="true">
+  <path d="M2 14 C6 6 14 4 20 10 C16 9 15 13 12 13 C10 16 6 15 2 14 Z" fill="#6f9a52"/>
+  <path d="M4 13.5 C9 10 14 9 18 10" fill="none" stroke="#e8f0dc" stroke-width="1" stroke-dasharray="2 1.8"/>
+  <path d="M14 20 C16 12 24 8 32 12 C28 13 28 16 25 16 C23 19 18 21 14 20 Z" fill="#5f8a4c"/>
+  <path d="M16 19 C21 15 26 13 30 12.5" fill="none" stroke="#e8f0dc" stroke-width="1" stroke-dasharray="2 1.8"/>
+  <circle cx="18" cy="12" r="3" fill="#c9404a"/><circle cx="22.5" cy="13.5" r="2.6" fill="#c9404a"/><circle cx="19.5" cy="16.5" r="2.6" fill="#b5363f"/>
+</svg>聖誕快樂<svg class="holly r" viewBox="0 0 34 24" aria-hidden="true">
+  <path d="M2 14 C6 6 14 4 20 10 C16 9 15 13 12 13 C10 16 6 15 2 14 Z" fill="#6f9a52"/>
+  <path d="M4 13.5 C9 10 14 9 18 10" fill="none" stroke="#e8f0dc" stroke-width="1" stroke-dasharray="2 1.8"/>
+  <path d="M14 20 C16 12 24 8 32 12 C28 13 28 16 25 16 C23 19 18 21 14 20 Z" fill="#5f8a4c"/>
+  <path d="M16 19 C21 15 26 13 30 12.5" fill="none" stroke="#e8f0dc" stroke-width="1" stroke-dasharray="2 1.8"/>
+  <circle cx="18" cy="12" r="3" fill="#c9404a"/><circle cx="22.5" cy="13.5" r="2.6" fill="#c9404a"/><circle cx="19.5" cy="16.5" r="2.6" fill="#b5363f"/>
+</svg></span></h2>
+  <p class="xm-sub">五個神秘聖誕遊戲，一個一個拆開來</p>
+  <div class="games">
+
+    <div class="game soon xq">
+      <div class="mystery" style="--tint:#f4e0e4"><span class="q">?</span><span class="tape">即將上架</span></div>
+      <div class="info">
+        <span class="by">生活貓</span>
+        <h2>神秘聖誕遊戲</h2>
+        <p>生活貓的廚房飄出奶油香，這次畫風不太一樣喔…上架那天就知道囉！</p>
+        <div class="knock-row"><button class="knock" type="button" data-knock="guest-1201" data-name="生活貓 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
+      </div>
+    </div>
+
+    <div class="game soon xq">
+      <div class="mystery" style="--tint:#dfe9d6"><span class="q">?</span><span class="tape">即將上架</span></div>
+      <div class="info">
+        <span class="by">Daisy</span>
+        <h2>神秘聖誕遊戲</h2>
+        <p>Daisy 家的客廳好像少了點什麼…上架那天就知道囉！</p>
+        <div class="knock-row"><button class="knock" type="button" data-knock="guest-1205" data-name="Daisy 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
+      </div>
+    </div>
+
+    <div class="game soon xq">
+      <div class="mystery" style="--tint:#f6e3c4"><span class="q">?</span><span class="tape">即將上架</span></div>
+      <div class="info">
+        <span class="by">手作貓</span>
+        <h2>神秘聖誕遊戲</h2>
+        <p>手作貓的桌上堆滿紙和緞帶，訂單一張接一張…上架那天就知道囉！</p>
+        <div class="knock-row"><button class="knock" type="button" data-knock="xmas-handmade" data-name="手作貓 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
+      </div>
+    </div>
+
+    <div class="game soon xq">
+      <div class="mystery" style="--tint:#f3d9d6"><span class="q">?</span><span class="tape">即將上架</span></div>
+      <div class="info">
+        <span class="by">藝術貓</span>
+        <h2>神秘聖誕遊戲</h2>
+        <p>藝術貓鋪開一張白紙，想寄給很重要的人…上架那天就知道囉！</p>
+        <div class="knock-row"><button class="knock" type="button" data-knock="xmas-art" data-name="藝術貓 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
+      </div>
+    </div>
+
+    <div class="game soon xq">
+      <div class="mystery" style="--tint:#dfe9f2"><span class="q">?</span><span class="tape">即將上架</span></div>
+      <div class="info">
+        <span class="by">旅遊貓</span>
+        <h2>神秘聖誕遊戲</h2>
+        <p>雪夜裡，旅遊貓背著大袋子悄悄出門了…上架那天就知道囉！</p>
+        <div class="knock-row"><button class="knock" type="button" data-knock="xmas-travel" data-name="旅遊貓 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div>
+
   <h2 class="soon-title"><span>即將上架</span></h2>
   <div class="games">
 
-    <div class="game soon">
-      <div class="mystery" style="--tint:#f4e0e4"><span class="q">?</span><span class="tape">即將上架</span><span class="sticker">悄悄安排上架 🤫</span></div>
-      <div class="info">
-        <span class="by">生活貓</span>
-        <h2>神秘新遊戲</h2>
-        <p>12 月第一天，生活貓的廚房飄出奶油香，這次畫風不太一樣喔…上架那天就知道囉！</p>
-        <span class="date">12/1 偷偷上架</span>
-        <div class="knock-row"><button class="knock" type="button" data-knock="guest-1201" data-name="生活貓 12/1"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
-      </div>
-    </div>
 
     <div class="game soon">
       <div class="mystery" style="--tint:#f2e4cf"><span class="q">?</span><span class="tape">即將上架</span></div>
@@ -665,16 +801,6 @@ document.addEventListener("click", function (e) {
       </div>
     </div>
 
-    <div class="game soon">
-      <div class="mystery" style="--tint:#dfe9f2"><span class="q">?</span><span class="tape">即將上架</span></div>
-      <div class="info">
-        <span class="by">Daisy</span>
-        <h2>神秘新遊戲</h2>
-        <p>12 月到了，Daisy 家的客廳好像少了點什麼…上架那天就知道囉！</p>
-        <span class="date">12/5 上架</span>
-        <div class="knock-row"><button class="knock" type="button" data-knock="guest-1205" data-name="Daisy 12/5"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
-      </div>
-    </div>
   </div>
 
   <footer>
@@ -817,6 +943,40 @@ document.addEventListener("click", function (e) {
     <p class="copy">© <span>藝術貓 ArtCat</span>・<span>旅遊貓 TravelCat</span>・<span>英語貓 EnglishCat</span>・<span>手作貓 HandmadeCat</span>・<span>生活貓 EnjoyLifeCat</span></p>
   </footer>
 </main>
+<div class="snowbank" aria-hidden="true"><svg class="drift" viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M0 30 C60 12 110 14 170 26 C230 38 270 10 340 16 C410 22 440 36 510 28 C580 20 620 6 690 14 C760 22 800 38 870 30 C940 22 980 8 1050 16 C1110 23 1160 30 1200 22 V70 H0 Z" fill="#fffdf8"/><path d="M0 38 C60 20 110 22 170 34 C230 46 270 18 340 24 C410 30 440 44 510 36 C580 28 620 14 690 22 C760 30 800 46 870 38 C940 30 980 16 1050 24 C1110 31 1160 38 1200 30" fill="none" stroke="#d9c7a6" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg><svg class="deco house" viewBox="0 0 74 62"><rect x="50" y="6" width="9" height="16" fill="#8a6a4e"/><rect x="48" y="3" width="13" height="5" rx="2.5" fill="#fffdf8"/>
+<rect x="12" y="28" width="50" height="33" rx="2" fill="#e8c9a0"/><rect x="15" y="31" width="44" height="27" rx="1.5" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#b99d74"/>
+<path d="M4 31 L37 6 L70 31 Z" fill="#c9404a"/><path d="M10 28 L37 9 L64 28" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#f3c6c9"/>
+<path d="M2 32 Q6 26 12 27 L37 7 L62 27 Q68 26 72 32 Q66 30 62 31 Q58 28 54 30 L37 16 L20 30 Q16 28 12 31 Q8 30 2 32 Z" fill="#fffdf8"/>
+<rect x="19" y="36" width="15" height="13" rx="1.5" fill="#f2c94c"/><path d="M26.5 36 V49 M19 42.5 H34" stroke="#d08a3c" stroke-width="1.6"/>
+<rect x="41" y="40" width="13" height="21" rx="6" fill="#8a6a4e"/><circle cx="51" cy="51" r="1.3" fill="#f2c94c"/></svg><svg class="deco tree1" viewBox="0 0 40 62"><rect x="17" y="50" width="6" height="11" rx="1.5" fill="#8a6a4e"/>
+<path d="M20 2 L36 26 H4 Z" fill="#6f9a52"/><path d="M20 14 L38 40 H2 Z" fill="#5f8a4c"/><path d="M20 26 L40 53 H0 Z" fill="#6f9a52"/>
+<path d="M8 50 L20 33 L32 50" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e8f0dc"/><path d="M9 36 L20 21 L31 36" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e8f0dc"/>
+<path d="M13 15 Q20 9 27 15 Q24 13 20 14 Q16 13 13 15 Z M6 28 Q20 21 34 28 Q28 26 20 27 Q12 26 6 28 Z M3 41 Q20 34 37 41 Q30 39 20 40 Q10 39 3 41 Z" fill="#fffdf8"/>
+<circle cx="20" cy="3" r="3" fill="#f2c94c"/></svg><svg class="deco house2" viewBox="0 0 74 62"><rect x="50" y="6" width="9" height="16" fill="#8a6a4e"/><rect x="48" y="3" width="13" height="5" rx="2.5" fill="#fffdf8"/>
+<rect x="12" y="28" width="50" height="33" rx="2" fill="#f3e6c8"/><rect x="15" y="31" width="44" height="27" rx="1.5" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#c9b48e"/>
+<path d="M4 31 L37 6 L70 31 Z" fill="#8a5a3e"/><path d="M10 28 L37 9 L64 28" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e6cdb6"/>
+<path d="M2 32 Q6 26 12 27 L37 7 L62 27 Q68 26 72 32 Q66 30 62 31 Q58 28 54 30 L37 16 L20 30 Q16 28 12 31 Q8 30 2 32 Z" fill="#fffdf8"/>
+<rect x="19" y="36" width="15" height="13" rx="1.5" fill="#f2c94c"/><path d="M26.5 36 V49 M19 42.5 H34" stroke="#d08a3c" stroke-width="1.6"/>
+<rect x="41" y="40" width="13" height="21" rx="6" fill="#8a6a4e"/><circle cx="51" cy="51" r="1.3" fill="#f2c94c"/></svg><svg class="deco tree2" viewBox="0 0 40 62"><rect x="17" y="50" width="6" height="11" rx="1.5" fill="#8a6a4e"/>
+<path d="M20 2 L36 26 H4 Z" fill="#6f9a52"/><path d="M20 14 L38 40 H2 Z" fill="#5f8a4c"/><path d="M20 26 L40 53 H0 Z" fill="#6f9a52"/>
+<path d="M8 50 L20 33 L32 50" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e8f0dc"/><path d="M9 36 L20 21 L31 36" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e8f0dc"/>
+<path d="M13 15 Q20 9 27 15 Q24 13 20 14 Q16 13 13 15 Z M6 28 Q20 21 34 28 Q28 26 20 27 Q12 26 6 28 Z M3 41 Q20 34 37 41 Q30 39 20 40 Q10 39 3 41 Z" fill="#fffdf8"/>
+<circle cx="20" cy="3" r="3" fill="#f2c94c"/></svg><svg class="deco house3" viewBox="0 0 74 62"><rect x="50" y="6" width="9" height="16" fill="#8a6a4e"/><rect x="48" y="3" width="13" height="5" rx="2.5" fill="#fffdf8"/>
+<rect x="12" y="28" width="50" height="33" rx="2" fill="#ead7b5"/><rect x="15" y="31" width="44" height="27" rx="1.5" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#b99d74"/>
+<path d="M4 31 L37 6 L70 31 Z" fill="#d08a3c"/><path d="M10 28 L37 9 L64 28" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#f6d8b0"/>
+<path d="M2 32 Q6 26 12 27 L37 7 L62 27 Q68 26 72 32 Q66 30 62 31 Q58 28 54 30 L37 16 L20 30 Q16 28 12 31 Q8 30 2 32 Z" fill="#fffdf8"/>
+<rect x="19" y="36" width="15" height="13" rx="1.5" fill="#f2c94c"/><path d="M26.5 36 V49 M19 42.5 H34" stroke="#d08a3c" stroke-width="1.6"/>
+<rect x="41" y="40" width="13" height="21" rx="6" fill="#8a6a4e"/><circle cx="51" cy="51" r="1.3" fill="#f2c94c"/></svg><svg class="deco snowman" viewBox="0 0 52 66"><circle cx="26" cy="47" r="17" fill="#fffdf8" stroke="#d9c7a6" stroke-width="1.5"/>
+<circle cx="26" cy="22" r="12" fill="#fffdf8" stroke="#d9c7a6" stroke-width="1.5"/>
+<path d="M14 15 Q26 0 38 15 Z" fill="#c9404a"/><rect x="12" y="13" width="28" height="5" rx="2.5" fill="#fffdf8" stroke="#d9c7a6" stroke-width="1"/><circle cx="35" cy="3" r="3.2" fill="#fffdf8"/>
+<circle cx="22" cy="21" r="1.7" fill="#4f3a2d"/><circle cx="30" cy="21" r="1.7" fill="#4f3a2d"/><path d="M26 24 L34 26 L26 27 Z" fill="#d08a3c"/>
+<path d="M15 31 Q26 37 37 31 L37 35 Q26 41 15 35 Z" fill="#c9404a"/><path d="M31 35 L33 45 L28 44 Z" fill="#c9404a"/><path d="M16 33.5 Q26 38.5 36 33.5" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#f3c6c9"/>
+<circle cx="26" cy="43" r="1.6" fill="#4f3a2d"/><circle cx="26" cy="50" r="1.6" fill="#4f3a2d"/>
+<path d="M10 40 L1 33 M44 40 L51 32" stroke="#8a6a4e" stroke-width="2" stroke-linecap="round"/></svg><svg class="deco tree3" viewBox="0 0 40 62"><rect x="17" y="50" width="6" height="11" rx="1.5" fill="#8a6a4e"/>
+<path d="M20 2 L36 26 H4 Z" fill="#6f9a52"/><path d="M20 14 L38 40 H2 Z" fill="#5f8a4c"/><path d="M20 26 L40 53 H0 Z" fill="#6f9a52"/>
+<path d="M8 50 L20 33 L32 50" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e8f0dc"/><path d="M9 36 L20 21 L31 36" stroke-dasharray="3 2.5" fill="none" stroke-width="1.2" stroke="#e8f0dc"/>
+<path d="M13 15 Q20 9 27 15 Q24 13 20 14 Q16 13 13 15 Z M6 28 Q20 21 34 28 Q28 26 20 27 Q12 26 6 28 Z M3 41 Q20 34 37 41 Q30 39 20 40 Q10 39 3 41 Z" fill="#fffdf8"/>
+<circle cx="20" cy="3" r="3" fill="#f2c94c"/></svg></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 // 分享網站：手機會跳出分享選單（LINE、脆…）；電腦沒有就複製網址
@@ -931,7 +1091,8 @@ document.addEventListener("click", function (e) {
       track(path, "敲碗：" + name);
       added = 1;
       render();
-      show("叮叮！" + name.split(" ")[0] + "收到了，" + name.split(" ")[1] + " 見 🐾");
+      const when = name.split(" ")[1] || "";
+      show("叮叮！" + name.split(" ")[0] + "收到了，" + (/[0-9]/.test(when) ? when + " 見" : "上架那天見") + " 🐾"); // 12/1：聖誕問號卡不寫日期
     });
   });
 
@@ -1051,15 +1212,46 @@ document.addEventListener("click", function (e) {
 
   // 感謝燈條（11-28 她說）：用網站上真的數字說謝謝——以前到現在的敲碗總數、所有遊戲打開總數（餵貓的在貓咪食堂那段）
   // 下架的問號卡敲碗、首頁沒放卡片的遊戲也算：新的問號卡、新遊戲上首頁會自己加進來；只放試玩網址的新遊戲要加進 ALL_GAMES
-  const OLD_KNOCKS = ["art-1115", "english-1115", "english-1117", "fat-1119", "guest-1120", "guest-1122", "guest-1124", "guest-1126", "guest-1128", "guest-1130", "guest-1201", "guest-1203", "guest-1205", "handmade-1111", "handmade-1116", "handmade-1118", "travel-1113", "travel-1116"];
+  const OLD_KNOCKS = ["art-1115", "english-1115", "english-1117", "fat-1119", "guest-1120", "guest-1122", "guest-1124", "guest-1126", "guest-1128", "guest-1130", "guest-1201", "guest-1203", "guest-1205", "handmade-1111", "handmade-1116", "handmade-1118", "travel-1113", "travel-1116", "xmas-art", "xmas-handmade", "xmas-travel"];
   const ALL_GAMES = ["beads", "blocks", "boba", "buttons", "cake", "catch", "cellar", "claim", "color", "corn", "dinner", "distill", "dry", "gift", "invoice", "litter", "market", "meow", "needle", "pack", "paint", "peas", "pop", "sausage", "sew", "shower", "snack", "sorghum", "stamp", "swat", "tree", "xray"];
   const uniq = (a) => a.filter((x, i) => a.indexOf(x) === i);
   const sumOf = (paths) => Promise.all(paths.map(getCount)).then((ns) => ns.reduce((a, n) => a + (n || 0), 0));
+  const playsAll = Promise.all(uniq(ALL_GAMES.concat([...document.querySelectorAll("a.game[href]")].map((a) => a.getAttribute("href").replace(/\/$/, "")))).map((s) => "/" + s + "/").map(getCount));   // 慶祝燈條和感謝燈條共用，不多抓
+  const playsTotal = playsAll.then((ns) => ns.reduce((a, n) => a + (n || 0), 0));
+
+  // 慶祝燈條（12-01）：全部遊戲人次，沒到 10 萬倒數、到了換慶祝；讀不到數字就不顯示
+  const party = document.getElementById("party");
+  if (party) playsAll.then((ns) => ns.includes(null) ? 0 : ns.reduce((a, b) => a + b, 0)).then((real) => {
+    const n = real, GOAL = 100000, left = GOAL - n, N = n.toLocaleString();
+    if (!(n > 0)) { party.hidden = true; return; }
+    // 句子 12-01 她定
+    const msgs = left > 0 ? [
+      "距離破 10 萬，還差 <b>" + left.toLocaleString() + "</b> 人次 🎮",
+      "謝謝每一個說「再玩一次」的你",
+    ] : [
+      "破 <b>10 萬</b>人次啦！謝謝你來玩 🎉",
+      "你也是這 <b>10 萬</b>分之一 🐾",
+    ];
+    const t = document.getElementById("partyTrack"), V = "C";
+    party.style.visibility = "";
+    if (V === "B") { const one = msgs.map((m) => "<span>" + m + "</span>").join(""); t.innerHTML = one + '<span style="display:contents" aria-hidden="true">' + one + "</span>"; return; }
+    const num = document.getElementById("partyNum");
+    if (num) num.innerHTML = [...N].map((c) => c === "," ? '<i class="c">,</i>' : "<i>" + c + "</i>").join("") + "<em>人次</em>";
+    const list = msgs, H = num ? 28 : 48;
+    t.innerHTML = list.concat([list[0]]).map((m, k) => "<span" + (k === list.length ? ' aria-hidden="true"' : "") + ">" + m + "</span>").join("");
+    [...t.children].forEach((sp) => { let f = num ? 14.5 : 16; while (sp.scrollWidth > sp.clientWidth + 1 && f > 11.5) { f -= .5; sp.style.fontSize = f + "px"; } });
+    let pos = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      pos++; t.classList.remove("jump"); t.style.transform = "translateY(" + (-pos * H) + "px)";
+      if (pos === list.length) setTimeout(() => { pos = 0; t.classList.add("jump"); t.style.transform = "translateY(0)"; }, 700);
+    }, 2800);
+  });
   if (window.addThanks) {
     sumOf(uniq(OLD_KNOCKS.concat([...document.querySelectorAll(".knock")].map((b) => b.dataset.knock))).map((id) => "knock-" + id)).then((tot) => {
       if (tot > 0) window.addThanks(2, "謝謝大家敲碗<b>" + tot.toLocaleString() + "</b>次，催新遊戲 🥣");
     });
-    sumOf(uniq(ALL_GAMES.concat([...document.querySelectorAll("a.game[href]")].map((a) => a.getAttribute("href").replace(/\/$/, "")))).map((s) => "/" + s + "/")).then((tot) => {
+    playsTotal.then((tot) => {
       if (tot >= 100) window.addThanks(3, "謝謝<b>" + fmt(tot) + "</b>人次來玩 Daisy 的小遊戲 🎮");   // 各款相加，同一人玩兩款算兩次，所以寫「人次」
     });
   }
@@ -1238,6 +1430,32 @@ document.addEventListener("click", function (e) {
   };
   svg.addEventListener("click", go);
   svg.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+})();
+</script>
+
+<canvas id="snow" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15"></canvas>
+<script>
+(function () {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { document.getElementById("snow").remove(); return; }
+  var c = document.getElementById("snow"), g = c.getContext("2d"), W, H, flakes = [];
+  function size() { var d = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener("resize", size);
+  var N = innerWidth < 560 ? 26 : 44;
+  for (var i = 0; i < N; i++) flakes.push({ x: Math.random(), y: Math.random(), r: 1.4 + Math.random() * 2.6, v: 12 + Math.random() * 22, p: Math.random() * 6.28, a: .55 + Math.random() * .35 });
+  var last = performance.now();
+  function tick(t) {
+    var dt = Math.min(.05, (t - last) / 1000); last = t;
+    g.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i]; f.y += f.v * dt / H; f.p += dt * .8;
+      if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); }
+      var x = f.x * W + Math.sin(f.p) * 14, y = f.y * H;
+      g.beginPath(); g.arc(x, y, f.r, 0, 6.283);
+      g.fillStyle = "rgba(255,255,255," + f.a + ")"; g.shadowColor = "rgba(150,120,80,.35)"; g.shadowBlur = 2; g.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
 })();
 </script>
 </body>
