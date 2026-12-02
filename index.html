@@ -326,14 +326,14 @@ footer { margin-top: 30px; text-align: center; color: var(--soft); }
 @keyframes earR { 0%, 100% { transform: rotate(14deg); } 20% { transform: rotate(34deg); } 40% { transform: rotate(4deg); } 60% { transform: rotate(28deg); } 80% { transform: rotate(10deg); } }
 @keyframes squish { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.04, .95); } 60% { transform: scale(.98, 1.03); } }
 .meow-bubble {
-  position: absolute; left: -14px; top: -34px; z-index: 3; padding: 3px 12px; border-radius: 14px;   /* 12-02 聖誕帽在右上會蓋住，移到左上 */
+  position: absolute; left: 70px; top: -36px; z-index: 3; padding: 3px 12px; border-radius: 14px;   /* 12-02 右上有聖誕帽、左上有貓耳 → 放在左耳右邊 */
   background: #fffaf0; border: 2px solid var(--line); color: var(--ink); font-size: 17px; white-space: nowrap;
   box-shadow: 0 3px 0 rgba(185, 157, 116, .55); opacity: 0; transform: translateY(6px) scale(.7); pointer-events: none;
   transition: opacity .18s ease, transform .18s ease;
 }
 .meow-bubble::after { content: ""; position: absolute; left: 14px; bottom: -8px; border: 6px solid transparent; border-top-color: var(--line); border-bottom: 0; }
 .plaque.talk .meow-bubble { opacity: 1; transform: translateY(0) scale(1); }
-@media (max-width: 559px) { .meow-bubble { left: -6px; top: -32px; font-size: 15px; } .knock { padding: 4px 11px; font-size: 13.5px; } }
+@media (max-width: 559px) { .meow-bubble { left: 60px; top: -34px; font-size: 15px; } .knock { padding: 4px 11px; font-size: 13.5px; } }
 /* 點上方黃色貓掌：畫面走出一串貓掌印 */
 .tag { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
 .tag.boop .paw { animation: pawBoop .4s ease; }
