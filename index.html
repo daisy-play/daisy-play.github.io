@@ -98,6 +98,7 @@ h1 {
   text-shadow: 0 2px 0 rgba(120, 30, 38, .35);
 }
 header p { margin: 16px 0 0; font-size: 15px; color: var(--soft); }
+header p .nb { display: inline-block; }   /* 窄手機斷在「點了就能玩，」後面，不會剩一兩個字掉下去（12-02） */
 .play-title { margin-top: 20px !important; }
 .games { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(190px, 220px)); justify-content: center; }
 .game {
@@ -484,7 +485,7 @@ document.addEventListener("click", function (e) {
       <h1>Daisy的遊戲室</h1>
       <span class="meow-bubble" id="meowBubble" aria-hidden="true">喵～</span>
     </div>
-    <p>點了就能玩，不用登入，手機電腦都能玩！</p>
+    <p><span class="nb"><span id="gameCount"></span>點了就能玩，</span><span class="nb">不用登入，手機電腦都能玩！</span></p>
     <div class="party" id="party" style="visibility:hidden"><div class="party-in"><div class="party-num" id="partyNum"></div><div class="party-win"><div class="party-track" id="partyTrack"></div></div></div></div>
   </header>
 
@@ -1230,6 +1231,12 @@ document.addEventListener("click", function (e) {
   const playsAll = Promise.all(uniq(ALL_GAMES.concat([...document.querySelectorAll("a.game[href]")].map((a) => a.getAttribute("href").replace(/\/$/, "")))).map((s) => "/" + s + "/").map(getCount));   // 慶祝燈條和感謝燈條共用，不多抓
   const playsTotal = playsAll.then((ns) => ns.reduce((a, n) => a + (n || 0), 0));
 
+  // 標題下面的小字寫「○ 款小遊戲」（12-02）：自己數首頁能玩的卡片（同一款只算一次），上新遊戲不用改字
+  (() => {
+    const n = new Set([...document.querySelectorAll("a.game[href]")].map((a) => a.getAttribute("href").replace(/\/$/, ""))).size;
+    const el = document.getElementById("gameCount");
+    if (el && n) el.textContent = n + " 款小遊戲，";
+  })();
   // 慶祝燈條（12-01）：全部遊戲人次，沒到 10 萬倒數、到了換慶祝；讀不到數字就不顯示
   const party = document.getElementById("party");
   if (party) playsAll.then((ns) => ns.includes(null) ? 0 : ns.reduce((a, b) => a + b, 0)).then((real) => {
