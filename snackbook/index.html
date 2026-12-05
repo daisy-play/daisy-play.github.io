@@ -1,0 +1,665 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#d2452f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小吃怪">
+<title>小吃怪圖鑑</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#2a2140;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;color:#3a2a20;touch-action:manipulation;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#app{position:relative;max-width:480px;height:100vh;height:100dvh;margin:0 auto;overflow:hidden;background:#fff6e6}
+.scr{position:absolute;inset:0;display:none;flex-direction:column}
+.scr.on{display:flex}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+svg{display:block}
+
+/* 首頁 */
+#home{background:radial-gradient(circle at 50% 0,#ffe08f,#fff6e6 62%);padding:calc(12px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));gap:12px;overflow-y:auto}
+.homeTop{display:flex;justify-content:flex-end}
+.chip{background:rgba(255,255,255,.94);border-radius:999px;padding:8px 14px;font-weight:800;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.logo{text-align:center}
+.logo .mons{display:flex;justify-content:center;align-items:flex-end;gap:2px;height:76px}
+.logo .mons div{width:68px;height:68px;animation:idle 1.6s ease-in-out infinite}
+.logo .mons div:nth-child(2){width:78px;height:78px;animation-delay:-.5s}
+.logo .mons div:nth-child(3){animation-delay:-1s}
+.logo .mons svg{width:100%;height:100%}
+.logo h1{font-size:34px;font-weight:900;color:#d2452f;letter-spacing:3px;text-shadow:2px 3px 0 #ffd36b;margin-top:4px}
+.logo p{font-size:14px;color:#8a6a50;font-weight:700}
+.prog{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 3px 0 #efd8b4;display:flex;align-items:center;gap:10px;font-weight:800}
+.bar{flex:1;height:12px;background:#f3e4cc;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3c,#d2452f);border-radius:999px;transition:width .4s}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{height:128px;border-radius:18px;background-size:auto 100%;background-position:center;position:relative;overflow:hidden;box-shadow:0 4px 0 rgba(0,0,0,.18);text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end}
+.pl:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.pl::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.55))}
+.pl b,.pl .dots{position:relative}
+.pl b{font-size:21px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.dots{display:flex;gap:5px;margin-top:4px}
+.dot{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.3);border:1.8px solid #fff}
+.dot.y{background:#ffd23f}
+.bigbtn{display:block;width:100%;background:#d2452f;color:#fff;font-size:20px;font-weight:900;padding:14px;border-radius:16px;box-shadow:0 4px 0 #9b2c1c;letter-spacing:1px}
+.bigbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #9b2c1c}
+.bigbtn.yel{background:#ffc93c;color:#6b3a00;box-shadow:0 4px 0 #c98f00}
+.bigbtn.yel:active{box-shadow:0 1px 0 #c98f00}
+.tip{font-size:14px;color:#8a6a50;text-align:center;line-height:1.7}
+
+/* 地點 */
+#place{background:#000}
+#bgWrap{position:absolute;inset:0}
+#bg{position:absolute;inset:0;background-size:auto 60%;background-position-y:top;background-repeat:repeat-x;transition:background-position .5s ease-out}
+.bob{animation:bob .5s}
+@keyframes bob{40%{transform:translateY(7px)}}
+.top{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+#walkArea{position:relative;z-index:2;margin-top:auto;padding:16px 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+#walkMsg{background:rgba(255,255,255,.94);border-radius:14px;padding:12px 16px;font-size:16px;min-height:50px;text-align:center;font-weight:700;display:flex;align-items:center;justify-content:center}
+#walkBtn:disabled{opacity:.75}
+
+/* 遇到 */
+#enc{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;background:radial-gradient(circle at 50% 44%,rgba(255,255,255,.22),rgba(10,5,20,.62) 72%);padding-top:calc(64px + env(safe-area-inset-top))}
+#enc[hidden]{display:none}
+#place.meet #walkArea{visibility:hidden}
+.tag{background:#fff;border-radius:14px;padding:8px 14px;font-weight:900;font-size:19px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rar{font-size:12px;padding:2px 8px;border-radius:999px;color:#fff;font-weight:800}
+.r0{background:#6fa83f}.r1{background:#3d8fd6}.r2{background:#a64ad6}.rg{background:#e0a400}
+#stage{position:relative;width:min(80vw,330px);aspect-ratio:1;margin-top:6px}
+#mon{position:absolute;inset:15%;transition:transform .32s ease-in,opacity .32s}
+#mon svg{width:100%;height:100%;animation:idle 1.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes idle{50%{transform:translateY(-4%) scale(1.03,.97)}}
+#mon.run{transition:transform .9s ease-in,opacity .9s;transform:translateX(160%) rotate(20deg)!important;opacity:0}
+#ring{position:absolute;inset:0;pointer-events:none;transition:opacity .2s}
+#bag{position:absolute;left:37%;top:37%;width:26%;opacity:0;pointer-events:none}
+#bag svg{width:100%;transform-origin:50% 100%}
+.shake{animation:shake .45s ease-in-out}
+@keyframes shake{25%{transform:rotate(-18deg)}75%{transform:rotate(18deg)}}
+#encMsg{color:#fff;font-weight:900;font-size:21px;text-shadow:0 2px 5px rgba(0,0,0,.7);min-height:32px;margin-top:4px;text-align:center;padding:0 16px}
+#encBtns{margin-top:auto;width:100%;padding:0 16px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.ghost{background:rgba(255,255,255,.88);border-radius:14px;padding:11px;font-weight:800;font-size:16px}
+.spark{position:absolute;left:47%;top:58%;color:#ffd23f;font-size:24px;animation:spark .85s ease-out forwards;pointer-events:none;text-shadow:0 0 6px #fff}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+
+.gold svg{filter:sepia(1) saturate(3.4) hue-rotate(-8deg) brightness(1.12) drop-shadow(0 0 5px #ffe066)}
+.sil svg{filter:brightness(0);opacity:.17}
+
+/* 圖鑑 */
+#dex{background:#fff6e6}
+.dexTop{display:flex;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 12px 12px;background:#d2452f;color:#fff}
+.dexTop h2{font-size:20px;flex:1;font-weight:900}
+.dexTop .chip{color:#3a2a20}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px;overflow-y:auto;flex:1;align-content:start}
+.cell{background:#fff;border-radius:14px;padding:6px 4px 8px;box-shadow:0 3px 0 #ecd6b2;display:flex;flex-direction:column;align-items:center;position:relative}
+.cell:active{transform:translateY(2px)}
+.cell .art{width:92%;aspect-ratio:1}
+.cell .art svg{width:100%;height:100%}
+.cell .no{position:absolute;left:8px;top:5px;font-size:11px;color:#b39a80;font-weight:800}
+.cell .nm{font-size:13px;font-weight:900}
+.cell .cnt{position:absolute;right:5px;top:4px;font-size:11px;color:#b39a80;font-weight:800;background:#fff;border-radius:999px;padding:0 4px;z-index:1}
+.cell .star{position:absolute;right:5px;top:20px;font-size:14px}
+.dexFoot{display:flex;gap:10px;padding:0 14px calc(14px + env(safe-area-inset-bottom))}
+.dexFoot button{flex:1}
+
+/* 視窗 */
+#modal{position:absolute;inset:0;z-index:20;background:rgba(30,18,40,.62);display:flex;align-items:center;justify-content:center;padding:18px}
+#modal[hidden]{display:none}
+.card{background:#fffdf7;border-radius:22px;padding:18px 18px 16px;width:100%;max-width:360px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.2);animation:pop .35s cubic-bezier(.3,1.6,.6,1);max-height:100%;overflow-y:auto}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.badge{display:inline-block;background:#d2452f;color:#fff;font-weight:900;border-radius:999px;padding:4px 14px;font-size:15px}
+.badge.g{background:#e0a400}
+.card .art{width:60%;margin:6px auto 0;aspect-ratio:1}
+.card .art svg{width:100%;height:100%;animation:idle 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.card .no{color:#b39a80;font-weight:800;font-size:13px}
+.card h3{font-size:24px;font-weight:900;margin:2px 0 6px}
+.card p{font-size:15px;line-height:1.7;text-align:left;background:#fff3df;border-radius:12px;padding:10px 12px;margin-bottom:8px;text-wrap:pretty}
+.card .meta{font-size:13px;color:#8a6a50;font-weight:700;margin-bottom:10px;line-height:1.7}
+.card textarea{width:100%;height:96px;border:2px solid #e8d2ae;border-radius:12px;padding:8px;font-size:12px;font-family:monospace;margin:8px 0;user-select:text;-webkit-user-select:text;resize:none}
+.card .row{display:flex;gap:8px}
+.card .row button{flex:1}
+.small{font-size:13px;color:#8a6a50;line-height:1.6;margin-top:6px}
+#toast{position:absolute;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(40,25,30,.9);color:#fff;font-weight:700;padding:10px 16px;border-radius:999px;z-index:30;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <section id="home" class="scr on">
+    <div class="homeTop"><button class="chip" id="muteBtn">🔊 聲音開</button></div>
+    <div class="logo">
+      <div class="mons" id="logoMons"></div>
+      <h1>小吃怪圖鑑</h1>
+      <p>台灣小吃變成的小怪，全部抓起來！</p>
+    </div>
+    <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
+    <div class="places" id="places"></div>
+    <button class="bigbtn yel" id="toDex">📖 打開圖鑑</button>
+    <div class="tip">去各個地方走走，碰到小吃怪就丟外帶袋。<br>圈圈縮到<b>最小</b>的那一刻丟，最容易抓到！</div>
+  </section>
+
+  <section id="place" class="scr">
+    <div id="bgWrap"><div id="bg"></div></div>
+    <div class="top"><button class="chip" id="backHome">← 地圖</button><b class="chip" id="placeName"></b><button class="chip" id="toDex2">📖 圖鑑</button></div>
+    <div id="walkArea">
+      <div id="walkMsg"></div>
+      <button class="bigbtn" id="walkBtn">往前走 👣</button>
+    </div>
+    <div id="enc" hidden>
+      <div class="tag"><span id="encName"></span><span class="rar" id="encRar"></span></div>
+      <div id="stage">
+        <div id="mon"></div>
+        <svg id="ring" viewBox="0 0 100 100">
+          <circle cx="50" cy="52" r="15" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.6" stroke-dasharray="3 3"/>
+          <circle id="ringC" cx="50" cy="52" r="46" fill="none" stroke="#fff" stroke-width="3"/>
+        </svg>
+        <div id="bag"></div>
+      </div>
+      <div id="encMsg"></div>
+      <div id="encBtns">
+        <button class="bigbtn" id="throwBtn">丟外帶袋！🛍️</button>
+        <button class="ghost" id="leaveBtn">溜走</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="dex" class="scr">
+    <div class="dexTop"><button class="chip" id="dexBack">← 返回</button><h2>圖鑑</h2><b id="dexCount"></b></div>
+    <div class="grid" id="grid"></div>
+    <div class="dexFoot"><button class="ghost" id="bkOut" style="background:#fff;box-shadow:0 3px 0 #ecd6b2">💾 備份圖鑑</button><button class="ghost" id="bkIn" style="background:#fff;box-shadow:0 3px 0 #ecd6b2">📥 讀回備份</button></div>
+  </section>
+
+  <div id="modal" hidden></div>
+  <div id="toast"></div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- 小吃怪的樣子 ---------- */
+const INK = "#2b1d16";
+function face(x, y, o = {}) {
+  const g = o.gap ?? 13, m = o.mouth || "w";
+  const mouth = m === "w" ? `<path d="M-4.5 6 q2.25 3 4.5 0 q2.25 3 4.5 0" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/>`
+    : m === "o" ? `<ellipse cx="0" cy="7.5" rx="3" ry="3.6" fill="#7a2a2a" stroke="${INK}" stroke-width="1.2"/>`
+    : m === "open" ? `<path d="M-5.5 5 q5.5 8 11 0 z" fill="#7a2a2a" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/><path d="M-2.6 8.6 q2.6 2.2 5.2 0" fill="#ff8a8a"/>`
+    : `<path d="M-5 5.5 q5 5 10 0" fill="none" stroke="${INK}" stroke-width="1.7" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x} ${y})">
+  <ellipse cx="${-g}" cy="0" rx="4.3" ry="5.4" fill="${INK}"/><ellipse cx="${g}" cy="0" rx="4.3" ry="5.4" fill="${INK}"/>
+  <circle cx="${-g + 1.5}" cy="-2" r="1.7" fill="#fff"/><circle cx="${g + 1.5}" cy="-2" r="1.7" fill="#fff"/>
+  <ellipse cx="${-g - 5}" cy="7.5" rx="4.6" ry="2.6" fill="#ff6f86" opacity=".5"/><ellipse cx="${g + 5}" cy="7.5" rx="4.6" ry="2.6" fill="#ff6f86" opacity=".5"/>
+  ${mouth}</g>`;
+}
+const feet = (y, c, sp = 14) => `<ellipse cx="${60 - sp}" cy="${y}" rx="8" ry="4.6" fill="${c}"/><ellipse cx="${60 + sp}" cy="${y}" rx="8" ry="4.6" fill="${c}"/>`;
+const arms = (lx, ly, rx, ry, c) => `<path d="M${lx} ${ly} q-9 2 -11 -7" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round"/><path d="M${rx} ${ry} q9 2 11 -7" fill="none" stroke="${c}" stroke-width="5.5" stroke-linecap="round"/>`;
+const shadow = (rx = 34) => `<ellipse cx="60" cy="112" rx="${rx}" ry="5" fill="#000" opacity=".16"/>`;
+const dots = (list, c, r = 2.2) => list.map(([x, y, rr]) => `<circle cx="${x}" cy="${y}" r="${rr || r}" fill="${c}"/>`).join("");
+const SW = `stroke-width="2.5" stroke-linejoin="round"`;
+
+const ART = {
+  sausage: () => shadow(26) +
+    `<line x1="60" y1="16" x2="60" y2="117" stroke="#c9a06a" stroke-width="4" stroke-linecap="round"/>` +
+    feet(106, "#7a2a1c", 12) + arms(40, 66, 80, 66, "#a63d28") +
+    `<rect x="38" y="20" width="44" height="88" rx="22" fill="#c4492f" stroke="#7a2a1c" ${SW}/>
+     <g stroke="#6e2618" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M45 37 l11 -8"/><path d="M62 37 l13 -9"/><path d="M43 90 l13 -9"/><path d="M61 96 l16 -11"/></g>
+     <path d="M46 34 q-3 20 0 42" stroke="#f39478" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+     <g transform="translate(79 97) rotate(15)"><ellipse rx="7.5" ry="5.2" fill="#fbf3dc" stroke="#cdbb8f" stroke-width="1.6"/><path d="M-3.5 0 h7" stroke="#cdbb8f" stroke-width="1.2"/></g>` +
+    face(60, 60),
+
+  chicken: () => shadow(40) + feet(104, "#a8661f", 17) + arms(22, 70, 98, 70, "#c98530") +
+    `<path d="M22 46 Q18 30 34 28 Q44 16 58 24 Q72 14 84 26 Q102 26 100 44 Q110 58 100 72 Q104 92 84 94 Q72 104 58 96 Q44 104 34 94 Q16 92 20 74 Q10 60 22 46Z" fill="#e3a447" stroke="#a8661f" ${SW}/>` +
+    dots([[32, 40], [46, 32, 2.6], [74, 30], [88, 40, 2.6], [28, 62], [94, 60], [30, 82, 2.6], [90, 82], [50, 92], [72, 92, 2.6], [40, 50], [82, 50]], "#c4822d") +
+    dots([[38, 36], [66, 26], [96, 52], [24, 72], [62, 98], [84, 88]], "#f6cf82", 1.8) +
+    dots([[52, 36, 1.3], [80, 36, 1.3], [36, 72, 1.3], [86, 70, 1.3], [44, 86, 1.3]], "#d8452e") +
+    face(60, 60, { mouth: "open" }),
+
+  oyster: () => shadow(44) + feet(104, "#b98a4a", 22) + arms(16, 74, 104, 74, "#dcbc80") +
+    `<ellipse cx="60" cy="72" rx="46" ry="30" fill="#f3e2bf" stroke="#b98a4a" ${SW}/>
+     <path d="M26 66 q8 -20 32 -16 q24 -8 34 10 q8 16 -10 22 q-22 10 -42 2 q-20 -4 -14 -18z" fill="#f8cf55" opacity=".85"/>
+     <g fill="#6fb24a" stroke="#4d8a30" stroke-width="1.2"><path d="M30 60 q6 -8 12 -2 q-6 6 -12 2z"/><path d="M84 66 q6 -8 12 -1 q-6 6 -12 1z"/><path d="M40 90 q6 -7 12 -1 q-6 6 -12 1z"/><path d="M76 92 q5 -7 11 -1 q-6 5 -11 1z"/></g>
+     <g fill="#bcae96" stroke="#8e8270" stroke-width="1.4"><ellipse cx="30" cy="80" rx="6" ry="4.5"/><ellipse cx="90" cy="80" rx="6" ry="4.5"/><ellipse cx="60" cy="96" rx="6" ry="4"/></g>
+     <path d="M26 56 q10 -9 19 1 q10 10 21 -2 q12 -11 26 1" fill="none" stroke="#e5566a" stroke-width="5.5" stroke-linecap="round"/>` +
+    face(60, 76),
+
+  tofu: () => shadow(36) + feet(108, "#9a6122", 15) + arms(30, 78, 90, 78, "#b97a30") +
+    `<path d="M30 46 L44 34 L104 34 L90 46Z" fill="#f0c374" stroke="#9a6122" ${SW}/>
+     <path d="M90 46 L104 34 L104 92 L90 104Z" fill="#b97a30" stroke="#9a6122" ${SW}/>
+     <rect x="30" y="46" width="60" height="58" rx="4" fill="#dc9c45" stroke="#9a6122" ${SW}/>` +
+    `<g fill="#a96a26">${[[37, 54], [83, 56], [38, 96], [82, 97], [62, 99], [97, 50], [97, 80]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.8"/>`).join("")}</g>
+     <path d="M46 40 q4 -13 13 -5 q6 -11 14 -1 q9 -6 11 6 q-18 7 -38 0z" fill="#d9eaa6" stroke="#9fb862" stroke-width="1.8" stroke-linejoin="round"/>
+     <rect x="56" y="31" width="6" height="3" rx="1.5" fill="#e04a2f" transform="rotate(-20 59 32)"/><rect x="70" y="33" width="5" height="3" rx="1.5" fill="#e04a2f" transform="rotate(25 72 34)"/>
+     <g fill="none" stroke="#86b84a" stroke-width="2.8" stroke-linecap="round" opacity=".9"><path d="M18 40 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M112 30 q-6 -6 0 -12 q6 -6 0 -12"/><path d="M28 22 q-4 -4 0 -8 q4 -4 0 -8"/></g>` +
+    face(60, 72, { mouth: "o" }),
+
+  danbing: () => shadow(40) + feet(102, "#b98a3a", 18) + arms(22, 72, 98, 72, "#d9aa55") +
+    `<rect x="16" y="44" width="82" height="52" rx="24" fill="#f4d68b" stroke="#b98a3a" ${SW}/>
+     <g fill="#e2aa55" opacity=".75"><ellipse cx="30" cy="56" rx="5" ry="3"/><ellipse cx="44" cy="88" rx="6" ry="3"/><ellipse cx="74" cy="52" rx="5" ry="2.6"/><ellipse cx="28" cy="80" rx="3.5" ry="2.4"/></g>
+     <ellipse cx="96" cy="70" rx="12" ry="25" fill="#fff6dc" stroke="#b98a3a" ${SW}/>
+     <path d="M96 70 m-1 -3 a3.5 4 0 1 1 -1 7 a7 9 0 1 0 2 -17 a10 15 0 1 1 -3 30" fill="none" stroke="#f2b93a" stroke-width="2.6" stroke-linecap="round"/>
+     <path d="M30 47 q12 6 24 0 q12 -6 26 2" fill="none" stroke="#6b3a1e" stroke-width="4" stroke-linecap="round" opacity=".85"/>` +
+    dots([[40, 50, 1.8], [62, 46, 1.8], [72, 50, 1.6]], "#5aa53a") +
+    face(54, 72),
+
+  soymilk: () => shadow(26) + feet(109, "#b7a582", 12) + arms(37, 72, 83, 72, "#e2d6bc") +
+    `<path d="M65 30 L74 5" stroke="#e94f4f" stroke-width="5.5" stroke-linecap="round"/>
+     <path d="M34 32 L86 32 L80 106 Q60 110 40 106Z" fill="#fffaf0" stroke="#b7a582" ${SW}/>
+     <path d="M37.5 76 L82.5 76 L81.3 92 L38.7 92Z" fill="#f2e3c4"/>
+     <text x="60" y="89" font-size="13" text-anchor="middle" fill="#a0784a" font-weight="900" font-family="sans-serif">豆</text>
+     <rect x="29" y="23" width="62" height="11" rx="5.5" fill="#ece5d6" stroke="#b7a582" ${SW}/>
+     <path d="M40 40 q-2 14 0 30" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+    face(60, 56),
+
+  fantuan: () => shadow(32) + feet(108, "#b9ad95", 14) + arms(28, 76, 92, 76, "#e6dcc6") +
+    `<rect x="40" y="6" width="14" height="36" rx="7" fill="#d9963e" stroke="#9c6424" stroke-width="2" transform="rotate(-14 47 24)"/>
+     <rect x="64" y="8" width="13" height="32" rx="6.5" fill="#e3a54c" stroke="#9c6424" stroke-width="2" transform="rotate(12 70 24)"/>
+     <path d="M38 34 q10 -7 20 0 q11 -7 24 2" stroke="#b07a4a" stroke-width="6" fill="none" stroke-linecap="round"/>
+     <ellipse cx="60" cy="72" rx="34" ry="38" fill="#fbf8ef" stroke="#b9ad95" ${SW}/>` +
+    `<g fill="#8c5aa0" opacity=".85">${[[40, 50], [78, 48], [34, 78], [86, 82], [52, 100], [70, 100], [44, 92], [80, 64]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="4" ry="2.4" transform="rotate(${(x * 7) % 60 - 30} ${x} ${y})"/>`).join("")}</g>` +
+    `<g fill="#ebe3d0">${[[50, 42], [66, 40], [30, 64], [90, 70], [60, 104], [38, 100]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6"/>`).join("")}</g>` +
+    face(60, 72),
+
+  bawan: () => shadow(48) +
+    `<ellipse cx="60" cy="102" rx="50" ry="11" fill="#e3f0f6" stroke="#9fbccb" ${SW}/>` + arms(26, 82, 94, 82, "#e2c9a3") +
+    `<path d="M24 100 Q20 40 60 36 Q100 40 96 100 Q60 106 24 100Z" fill="#f2e3c8" stroke="#bb9a6c" ${SW}/>
+     <ellipse cx="60" cy="78" rx="23" ry="15" fill="#c98a5a" opacity=".22"/>
+     <path d="M34 62 q3 -12 14 -17" stroke="#fff" stroke-width="4" fill="none" opacity=".75" stroke-linecap="round"/>
+     <path d="M36 50 Q60 30 84 50 Q88 60 76 58 Q68 64 60 58 Q52 64 44 58 Q32 60 36 50Z" fill="#d9534f" stroke="#a83a36" stroke-width="1.6" stroke-linejoin="round"/>
+     <g fill="#5fa83a" stroke="#3f7a26" stroke-width="1.2"><path d="M60 40 q-8 -10 -2 -14 q6 4 2 14z"/><path d="M60 40 q4 -12 11 -10 q0 7 -11 10z"/><path d="M60 40 q-10 -4 -13 -10 q8 -2 13 10z"/></g>` +
+    face(60, 78),
+
+  guabao: () => shadow(42) + feet(104, "#c8b896", 18) +
+    `<path d="M14 66 Q60 114 106 66 Z" fill="#fbf7ef" stroke="#c8b896" ${SW}/>
+     <path d="M18 64 Q60 82 102 64 Q100 56 60 58 Q20 56 18 64Z" fill="#8a4b2a"/>
+     <path d="M18 62 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 16 0 q8 -9 18 0" fill="#79a843" stroke="#557a2c" stroke-width="1.5" stroke-linejoin="round"/>` +
+    dots([[28, 66, 1.6], [42, 70, 1.6], [58, 72, 1.6], [74, 70, 1.6], [90, 66, 1.6], [50, 66, 1.4], [82, 66, 1.4]], "#e8c38a") +
+    `<path d="M12 60 Q16 16 60 14 Q104 16 108 60 Q60 66 12 60Z" fill="#fffbf3" stroke="#c8b896" ${SW}/>
+     <path d="M30 34 q6 -10 18 -13" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>` +
+    arms(16, 82, 104, 82, "#e8dfcc") + face(60, 40),
+
+  pineapple: () => shadow(36) + feet(107, "#a8702a", 15) + arms(27, 74, 93, 74, "#d79a45") +
+    `<g fill="#5d9e3c" stroke="#3f7426" stroke-width="1.8" stroke-linejoin="round"><path d="M60 30 Q44 18 40 9 Q56 13 60 30Z"/><path d="M60 30 Q76 18 80 9 Q64 13 60 30Z"/><path d="M60 30 Q52 12 57 2 Q66 13 60 30Z"/></g>
+     <rect x="26" y="28" width="68" height="78" rx="10" fill="#e9b45b" stroke="#a8702a" ${SW}/>
+     <rect x="30.5" y="31.5" width="59" height="15" rx="6" fill="#f4cf82"/>
+     <path d="M94 80 q-9 0 -10 8 q-9 2 -8 11 q0 4 3 7 L94 106 Z" fill="#f4c230" stroke="#a8702a" stroke-width="2" stroke-linejoin="round"/>
+     <g fill="#c98a3a" opacity=".55"><circle cx="36" cy="58" r="1.4"/><circle cx="84" cy="60" r="1.4"/><circle cx="38" cy="96" r="1.4"/><circle cx="60" cy="98" r="1.4"/></g>` +
+    face(58, 68),
+
+  boba: () => shadow(28) + feet(109, "#8a6040", 12) + arms(35, 72, 85, 72, "#c99a6b") +
+    `<rect x="61" y="-2" width="11" height="44" rx="5.5" fill="#ff8fb1" stroke="#c75b80" stroke-width="2" transform="rotate(12 66 20)"/>
+     <path d="M32 34 L88 34 L82 106 Q60 110 38 106Z" fill="#d6a978" stroke="#8a6040" ${SW}/>
+     <path d="M32.6 37 L87.4 37 L86.6 47 L33.4 47Z" fill="#ebcfa5"/>` +
+    [[44, 99], [54, 101], [65, 101], [75, 99], [48, 90], [59, 92], [70, 91], [79, 88], [41, 88]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4.6" fill="#3b2418"/><circle cx="${x - 1.4}" cy="${y - 1.6}" r="1.2" fill="#8b6a58"/>`).join("") +
+    `<path d="M28 35 Q60 16 92 35 Z" fill="#fff" fill-opacity=".75" stroke="#8a6040" ${SW}/>` +
+    face(60, 62),
+
+  mango: () => shadow(42) +
+    `<path d="M20 76 Q24 34 60 30 Q96 34 100 76Z" fill="#fffdf6" stroke="#d6cdbb" stroke-width="2"/>
+     <path d="M30 50 q6 8 2 16 M88 48 q-4 10 0 18" stroke="#fff3c4" stroke-width="3.5" fill="none" stroke-linecap="round"/>` +
+    [[30, 62, 15], [86, 60, -20], [36, 44, -10], [82, 44, 25], [24, 72, 5], [96, 72, -8]].map(([x, y, a]) => `<rect x="${x - 5.5}" y="${y - 5.5}" width="11" height="11" rx="2.5" fill="#ffab2e" stroke="#d98a1a" stroke-width="1.6" transform="rotate(${a} ${x} ${y})"/>`).join("") +
+    `<circle cx="60" cy="28" r="14" fill="#ffc04d" stroke="#d98a1a" stroke-width="2"/><path d="M52 22 q4 -5 10 -5" stroke="#ffe39a" stroke-width="3" fill="none" stroke-linecap="round"/>
+     <path d="M18 74 Q22 110 60 110 Q98 110 102 74Z" fill="#eaf5fc" stroke="#7aa9c7" ${SW}/>
+     <path d="M23 86 Q60 95 97 86" stroke="#7aa9c7" stroke-width="2.2" fill="none"/>` +
+    arms(20, 90, 100, 90, "#bcd8ea") + face(60, 60),
+
+  jelly: () => shadow(42) +
+    `<g fill="none" stroke="#d6cec6" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M42 34 q-6 -8 0 -14 q6 -6 0 -14"/><path d="M78 34 q-6 -8 0 -14 q6 -6 0 -14"/></g>` +
+    arms(20, 80, 100, 80, "#eadcc4") +
+    `<path d="M16 56 Q20 110 60 110 Q100 110 104 56Z" fill="#f7f0e3" stroke="#a8916f" ${SW}/>
+     <path d="M22 72 Q60 82 98 72" stroke="#c84a3a" stroke-width="3" fill="none"/>` +
+    dots([[30, 64, 1.8], [44, 68, 1.8], [76, 68, 1.8], [90, 64, 1.8]], "#c84a3a") +
+    `<ellipse cx="60" cy="56" rx="44" ry="13" fill="#3a2924" stroke="#a8916f" ${SW}/>
+     <rect x="33" y="48" width="12" height="9" rx="4.5" fill="#b48ac9"/><rect x="50" y="45" width="12" height="9" rx="4.5" fill="#f4a259"/>
+     <rect x="68" y="50" width="12" height="9" rx="4.5" fill="#f6d26b"/><rect x="82" y="47" width="11" height="9" rx="4.5" fill="#b48ac9"/>` +
+    dots([[46, 60, 2], [64, 60, 2], [28, 56, 2], [92, 58, 2]], "#8b2e2e") +
+    dots([[40, 58, 2.4], [74, 60, 2.4], [58, 56, 2.2]], "#d9a86a") +
+    face(60, 88),
+};
+const art = id => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round">${ART[id]()}</svg>`;
+
+/* ---------- 資料 ---------- */
+const MONS = [
+  { id: "sausage", name: "烤香腸怪", place: "night", r: 0, desc: "夜市最會排隊的怪。身上帶一片蒜頭當護身符，被烤到凌晨三點也不喊累。" },
+  { id: "chicken", name: "雞排怪", place: "night", r: 0, desc: "比臉還大是牠的驕傲。最愛聽到「不要切」，這樣就能整片被抱著走。" },
+  { id: "oyster", name: "蚵仔煎怪", place: "night", r: 1, desc: "身體黏黏 QQ 的，裡面偷藏幾顆蚵仔。淋上甜辣醬就會害羞到發紅。" },
+  { id: "tofu", name: "臭豆腐怪", place: "night", r: 2, desc: "聞到的人都會回頭。頭上的泡菜是牠的帽子，越臭越得意。" },
+  { id: "danbing", name: "蛋餅怪", place: "breakfast", r: 0, desc: "每天早上捲著餅皮棉被賴床，要淋一點醬油膏才肯起來。" },
+  { id: "soymilk", name: "豆漿怪", place: "breakfast", r: 0, desc: "冰的還是熱的？牠自己也不知道，看心情。最愛跟蛋餅怪一起出門。" },
+  { id: "fantuan", name: "飯糰怪", place: "breakfast", r: 2, desc: "肚子裡塞滿油條和肉鬆，抱起來沉甸甸。捏太緊會生氣喔。" },
+  { id: "bawan", name: "肉圓怪", place: "temple", r: 0, desc: "外皮透明 Q 彈，戳一下會晃很久。頭上的香菜是牠的瀏海。" },
+  { id: "guabao", name: "刈包怪", place: "temple", r: 1, desc: "笑起來像一張大嘴，嘴裡含著肉、酸菜和花生粉，外號「虎咬豬」。" },
+  { id: "pineapple", name: "鳳梨酥怪", place: "temple", r: 2, desc: "送禮最受歡迎的怪。頭上的葉子會跟著心情翹起來，被咬一口也不生氣。" },
+  { id: "boba", name: "珍奶怪", place: "ice", r: 0, desc: "肚子裡的珍珠是牠的寶貝，吸管一插就咕嚕咕嚕。" },
+  { id: "mango", name: "芒果冰怪", place: "ice", r: 1, desc: "只在大熱天出現。頭上頂著一球冰淇淋，走路要很小心，不能融化。" },
+  { id: "jelly", name: "燒仙草怪", place: "ice", r: 2, desc: "冬天才出門的稀有怪，身上一直冒熱氣，抱著牠手就暖起來了。" },
+];
+MONS.forEach((m, i) => m.no = String(i + 1).padStart(2, "0"));
+const PLACES = {
+  night: { name: "夜市", hide: "攤子後面", lines: ["人好多，香味一直飄過來…", "聽到老闆在喊「來喔來喔」", "燈籠晃來晃去，好熱鬧", "有人在套圈圈，旁邊好像有東西在動…", "肚子餓了，再走一下看看"] },
+  breakfast: { name: "早餐店", hide: "蒸籠裡", lines: ["鐵板滋滋響…", "老闆娘說：「帥哥美女要吃什麼？」", "蒸籠一直冒煙", "聞到奶茶的味道", "桌上有人忘了拿吸管"] },
+  temple: { name: "廟口", hide: "香爐旁邊", lines: ["廟埕好熱鬧", "阿伯在下棋，旁邊有人在看", "金爐冒著煙…", "聽到鑼鼓聲遠遠傳過來", "石獅子好像在看你"] },
+  ice: { name: "冰店", hide: "冰櫃後面", lines: ["刨冰機嘩啦嘩啦響", "好熱喔，想吃冰…", "冰櫃裡的料好多", "風鈴叮叮噹噹", "湯匙掉在地上了"] },
+};
+const RAR = [{ n: "普通", w: 6, base: .95, T: 1500 }, { n: "少見", w: 3, base: .8, T: 1200 }, { n: "稀有", w: 1, base: .6, T: 950 }];
+const GOLD_RATE = 1 / 25, RMAX = 46, RMIN = 12;
+
+/* ---------- 存檔 ---------- */
+const SAVE = "snackmon-v1";
+function load() { try { const d = JSON.parse(localStorage.getItem(SAVE)); if (d && d.c) return d; } catch (e) {} return { v: 1, c: {}, mute: false }; }
+let S = load();
+function save() { try { localStorage.setItem(SAVE, JSON.stringify(S)); } catch (e) {} }
+let asked = false;
+function keep() { if (asked) return; asked = true; try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {} }
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+
+/* ---------- 聲音 ---------- */
+let AC;
+function ac() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} } if (AC && AC.state === "suspended") AC.resume(); return AC; }
+function tone(f, d = .12, type = "sine", v = .15, when = 0, f2) {
+  if (S.mute) return; const a = ac(); if (!a) return;
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t + d + .03);
+}
+const SFX = {
+  step: () => { tone(190, .08, "triangle", .14); tone(160, .08, "triangle", .12, .22); },
+  appear: () => { tone(520, .1, "square", .07); tone(780, .16, "square", .07, .1); },
+  throw: () => tone(300, .38, "sine", .12, 0, 900),
+  suck: () => tone(900, .26, "sine", .1, 0, 200),
+  tick: () => tone(240, .07, "square", .08),
+  ok: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .2, "triangle", .15, i * .1)),
+  gold: () => [784, 988, 1175, 1568, 1976].forEach((f, i) => tone(f, .22, "triangle", .12, i * .08)),
+  fail: () => tone(420, .32, "sawtooth", .05, 0, 150),
+  tap: () => tone(660, .05, "sine", .08),
+};
+
+/* ---------- 場景 ---------- */
+const SC = {};
+function sceneNight() {
+  let s = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141838"/><stop offset="1" stop-color="#46305f"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffd76a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>` + [[30, 20], [120, 12], [210, 26], [330, 14], [380, 34], [70, 44], [260, 8]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="#fff" opacity=".7"/>`).join("");
+  const stall = (x, c, label) => {
+    let a = `<ellipse cx="${x + 90}" cy="170" rx="110" ry="70" fill="url(#gl)"/><rect x="${x + 10}" y="118" width="160" height="112" fill="#4a2f2a"/><rect x="${x + 22}" y="128" width="136" height="44" fill="#ffe7a8" opacity=".9"/><rect x="${x + 4}" y="172" width="172" height="58" fill="#7a4c36"/><rect x="${x + 4}" y="168" width="172" height="8" fill="#9c6a4a"/>`;
+    for (let i = 0; i < 8; i++) a += `<rect x="${x + i * 22.5}" y="92" width="22.5" height="26" fill="${i % 2 ? "#fff" : c}"/><circle cx="${x + i * 22.5 + 11.25}" cy="118" r="11.25" fill="${i % 2 ? "#fff" : c}"/>`;
+    a += `<rect x="${x + 50}" y="62" width="80" height="27" rx="5" fill="#ffd23f" stroke="#8a5a00" stroke-width="2"/><text x="${x + 90}" y="82" font-size="18" font-weight="900" text-anchor="middle" fill="#b3261e" font-family="sans-serif">${label}</text>`;
+    return a;
+  };
+  s += stall(10, "#d63a2f", "香腸") + stall(210, "#f0a020", "雞排");
+  s += `<path d="M0 14 Q100 40 200 14 Q300 40 400 14" stroke="#2a1f1a" stroke-width="2" fill="none"/>`;
+  [[45, 18], [100, 26], [155, 18], [245, 18], [300, 26], [355, 18]].forEach(([x, y]) => s += `<circle cx="${x}" cy="${y + 12}" r="22" fill="url(#gl)"/><ellipse cx="${x}" cy="${y + 12}" rx="9" ry="11" fill="#e8332a"/><rect x="${x - 5}" y="${y}" width="10" height="3" fill="#ffd23f"/><rect x="${x - 5}" y="${y + 21}" width="10" height="3" fill="#ffd23f"/>`);
+  s += `<rect y="230" width="400" height="70" fill="#2b2340"/>` + [40, 140, 240, 340].map(x => `<path d="M${x} 230 L${x - 40} 300" stroke="#3a3052" stroke-width="2"/>`).join("") + `<path d="M0 262 H400" stroke="#3a3052" stroke-width="2"/>`;
+  return s;
+}
+function sceneBreakfast() {
+  let s = `<rect width="400" height="300" fill="#fff1d6"/><rect y="0" width="400" height="14" fill="#f2d9a8"/>
+  <rect x="26" y="26" width="348" height="84" rx="6" fill="#8a5a2b"/><rect x="32" y="32" width="336" height="72" rx="4" fill="#2f5d50"/>
+  <text x="80" y="80" font-size="30" font-weight="900" fill="#ffd23f" text-anchor="middle" font-family="sans-serif">早餐</text>
+  <g font-size="14" fill="#fff" font-family="sans-serif" font-weight="700"><text x="130" y="60">蛋餅 30</text><text x="210" y="60">豆漿 25</text><text x="290" y="60">飯糰 40</text><text x="130" y="88">奶茶 25</text><text x="210" y="88">蘿蔔糕 35</text><text x="290" y="88">吐司 30</text></g>
+  <rect x="0" y="164" width="400" height="10" fill="#e0a868"/><rect x="0" y="172" width="400" height="58" fill="#c98b4f"/>
+  <g transform="translate(300 118)"><rect x="0" y="22" width="64" height="22" rx="4" fill="#d9b26f" stroke="#a37a3a" stroke-width="2"/><rect x="0" y="0" width="64" height="22" rx="4" fill="#e3c07e" stroke="#a37a3a" stroke-width="2"/><ellipse cx="32" cy="0" rx="32" ry="6" fill="#efd39a" stroke="#a37a3a" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"><path d="M16 -8 q-6 -8 0 -16 q6 -8 0 -16"/><path d="M46 -8 q-6 -8 0 -16 q6 -8 0 -16"/></g></g>
+  <rect x="40" y="140" width="120" height="26" rx="3" fill="#555"/><rect x="44" y="136" width="112" height="6" fill="#888"/><ellipse cx="80" cy="140" rx="20" ry="4" fill="#f6d27a"/><ellipse cx="125" cy="140" rx="16" ry="4" fill="#f6d27a"/>
+  <g><rect x="200" y="140" width="16" height="26" rx="2" fill="#fff" stroke="#c9b48c" stroke-width="2"/><rect x="226" y="140" width="16" height="26" rx="2" fill="#fff" stroke="#c9b48c" stroke-width="2"/><path d="M208 140 l3 -12 M234 140 l3 -12" stroke="#e94f4f" stroke-width="3"/></g>
+  <rect y="230" width="400" height="70" fill="#ead2ad"/>` + [0, 50, 100, 150, 200, 250, 300, 350].map((x, i) => `<rect x="${x}" y="${230 + (i % 2) * 35}" width="50" height="35" fill="#f3e0bf"/>`).join("");
+  return s;
+}
+function sceneTemple() {
+  let s = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e6b"/><stop offset="1" stop-color="#ffe0b0"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/><circle cx="330" cy="60" r="26" fill="#fff3c9" opacity=".8"/>
+  <rect x="40" y="128" width="320" height="102" fill="#b8392b"/>` + [60, 120, 270, 330].map(x => `<rect x="${x - 7}" y="128" width="14" height="102" fill="#8f2a1f"/>`).join("") +
+  `<rect x="162" y="150" width="76" height="80" fill="#7a1f16"/><path d="M200 150 V230" stroke="#5a140e" stroke-width="2"/>` +
+  [[176, 168], [176, 190], [176, 212], [224, 168], [224, 190], [224, 212]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3" fill="#ffcc4d"/>`).join("") +
+  `<path d="M14 132 Q50 124 70 96 L330 96 Q350 124 386 132 Q390 120 380 118 Q352 112 344 90 L56 90 Q48 112 20 118 Q10 120 14 132Z" fill="#c0392b" stroke="#7a1f16" stroke-width="2"/>
+  <rect x="70" y="84" width="260" height="8" fill="#2e7d6b"/><path d="M70 84 Q60 64 74 60 M330 84 Q340 64 326 60" stroke="#2e7d6b" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="74" r="9" fill="#ffcc4d" stroke="#c98f00" stroke-width="2"/>` +
+  [[90, 142], [310, 142]].map(([x, y]) => `<line x1="${x}" y1="96" x2="${x}" y2="${y - 12}" stroke="#5a140e" stroke-width="1.5"/><ellipse cx="${x}" cy="${y}" rx="12" ry="14" fill="#e8332a"/><rect x="${x - 6}" y="${y - 16}" width="12" height="4" fill="#ffd23f"/><rect x="${x - 6}" y="${y + 12}" width="12" height="4" fill="#ffd23f"/>`).join("") +
+  `<rect y="230" width="400" height="70" fill="#cdb894"/>` + [0, 80, 160, 240, 320].map(x => `<rect x="${x + 2}" y="232" width="76" height="30" fill="#d9c6a3"/><rect x="${x + 42}" y="266" width="76" height="32" fill="#d9c6a3"/>`).join("") +
+  `<g transform="translate(200 212)"><path d="M-28 0 Q-30 22 -18 28 L18 28 Q30 22 28 0Z" fill="#8a6a3a" stroke="#5a4320" stroke-width="2"/><rect x="-32" y="-6" width="64" height="8" rx="3" fill="#a07a42" stroke="#5a4320" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="2.5" opacity=".7" stroke-linecap="round"><path d="M-8 -8 q-6 -10 0 -18 q6 -8 0 -18"/><path d="M8 -8 q-6 -10 0 -18 q6 -8 0 -18"/></g></g>`;
+  return s;
+}
+function sceneIce() {
+  let s = `<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcff"/><stop offset="1" stop-color="#e8f8ff"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#g)"/>
+  <g fill="#fff" opacity=".9"><ellipse cx="70" cy="40" rx="30" ry="12"/><ellipse cx="92" cy="34" rx="20" ry="12"/><ellipse cx="300" cy="28" rx="26" ry="10"/><ellipse cx="320" cy="22" rx="16" ry="10"/></g>
+  <rect x="20" y="110" width="252" height="120" fill="#fffaf2"/>
+  <rect x="40" y="140" width="140" height="64" rx="6" fill="#d8f0fb" stroke="#7aa9c7" stroke-width="3"/>
+  <g><ellipse cx="70" cy="190" rx="16" ry="6" fill="#ffab2e"/><ellipse cx="110" cy="190" rx="16" ry="6" fill="#3a2924"/><ellipse cx="150" cy="190" rx="16" ry="6" fill="#f4a259"/><ellipse cx="70" cy="170" rx="16" ry="6" fill="#b48ac9"/><ellipse cx="110" cy="170" rx="16" ry="6" fill="#8b2e2e"/><ellipse cx="150" cy="170" rx="16" ry="6" fill="#f6d26b"/></g>
+  <rect x="198" y="140" width="56" height="90" rx="4" fill="#cfe6f3" stroke="#7aa9c7" stroke-width="3"/><circle cx="246" cy="186" r="3" fill="#7aa9c7"/>`;
+  for (let i = 0; i < 12; i++) s += `<rect x="${10 + i * 22.5}" y="88" width="22.5" height="26" fill="${i % 2 ? "#fff" : "#3d8fd6"}"/><circle cx="${10 + i * 22.5 + 11.25}" cy="114" r="11.25" fill="${i % 2 ? "#fff" : "#3d8fd6"}"/>`;
+  s += `<rect x="96" y="58" width="100" height="28" rx="6" fill="#fff" stroke="#3d8fd6" stroke-width="3"/><text x="146" y="79" font-size="18" font-weight="900" text-anchor="middle" fill="#3d8fd6" font-family="sans-serif">冰菓室</text>
+  <line x1="330" y1="70" x2="330" y2="230" stroke="#8b6b4a" stroke-width="5"/><rect x="334" y="76" width="50" height="62" fill="#fff" stroke="#e0344f" stroke-width="4"/><text x="359" y="122" font-size="36" font-weight="900" text-anchor="middle" fill="#e0344f" font-family="sans-serif">冰</text>
+  <rect y="230" width="400" height="70" fill="#f3e3c3"/><path d="M0 262 H400" stroke="#e6d2ab" stroke-width="3"/>` + [60, 160, 260, 360].map(x => `<path d="M${x} 230 V262 M${x - 50} 262 V300" stroke="#e6d2ab" stroke-width="3"/>`).join("");
+  return s;
+}
+const GROUND = { night: "#2b2340", breakfast: "#ead2ad", temple: "#cdb894", ice: "#f3e3c3" };
+const SCENE_FN = { night: sceneNight, breakfast: sceneBreakfast, temple: sceneTemple, ice: sceneIce };
+function sceneURI(k) { if (!SC[k]) SC[k] = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" preserveAspectRatio="xMidYMax slice">${SCENE_FN[k]()}</svg>`); return SC[k]; }
+
+/* ---------- 外帶袋 ---------- */
+const BAG = `<svg viewBox="0 0 60 72" xmlns="http://www.w3.org/2000/svg"><path d="M12 16 q-2 -14 8 -14 q8 0 8 14" fill="none" stroke="#f0a9b8" stroke-width="4" stroke-linecap="round"/><path d="M32 16 q0 -14 8 -14 q10 0 8 14" fill="none" stroke="#f0a9b8" stroke-width="4" stroke-linecap="round"/><path d="M6 16 L54 16 L57 66 Q30 72 3 66Z" fill="#fff4f6" stroke="#e48aa0" stroke-width="2.5" stroke-linejoin="round"/><text x="30" y="47" text-anchor="middle" font-size="14" font-weight="900" fill="#e0344f" font-family="sans-serif">謝謝</text><path d="M14 56 h32" stroke="#f5b8c6" stroke-width="2"/></svg>`;
+$("bag").innerHTML = BAG;
+
+/* ---------- 畫面切換 ---------- */
+function show(id) { document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === id)); }
+let toastT;
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 1800); }
+function modal(html) { const m = $("modal"); m.innerHTML = `<div class="card">${html}</div>`; m.hidden = false; return m; }
+function closeModal() { $("modal").hidden = true; $("modal").innerHTML = ""; }
+$("modal").addEventListener("click", e => { if (e.target.id === "modal" && $("modal").dataset.lock !== "1") closeModal(); });
+
+function renderHome() {
+  const got = MONS.filter(m => S.c[m.id]).length, gold = MONS.filter(m => S.c[m.id] && S.c[m.id].g).length;
+  $("progTxt").innerHTML = `收集 ${got} / ${MONS.length}${gold ? `　✨金色 ${gold}` : ""}`;
+  $("progBar").style.width = (got / MONS.length * 100) + "%";
+  $("places").innerHTML = Object.entries(PLACES).map(([k, p]) => {
+    const list = MONS.filter(m => m.place === k);
+    return `<button class="pl" data-k="${k}" style="background-image:url('${sceneURI(k)}')"><b>${p.name}</b><span class="dots">${list.map(m => `<i class="dot ${S.c[m.id] ? "y" : ""}"></i>`).join("")}</span></button>`;
+  }).join("");
+  $("muteBtn").textContent = S.mute ? "🔇 聲音關" : "🔊 聲音開";
+}
+$("logoMons").innerHTML = ["sausage", "boba", "tofu"].map(id => `<div>${art(id)}</div>`).join("");
+$("places").addEventListener("click", e => { const b = e.target.closest(".pl"); if (b) { SFX.tap(); enterPlace(b.dataset.k); } });
+$("muteBtn").onclick = () => { S.mute = !S.mute; save(); renderHome(); SFX.tap(); };
+$("toDex").onclick = () => { SFX.tap(); openDex("home"); };
+$("toDex2").onclick = () => { if (E) return; SFX.tap(); openDex("place"); };
+$("backHome").onclick = () => { if (E) return; SFX.tap(); renderHome(); show("home"); };
+
+/* ---------- 走路 ---------- */
+let curPlace = null, bgX = 0, sinceEnc = 0, walking = false;
+function msg(t) { $("walkMsg").textContent = t; }
+function enterPlace(k) {
+  curPlace = k; sinceEnc = 0;
+  const bg = $("bg"); bg.style.transition = "none"; bg.style.backgroundImage = `url("${sceneURI(k)}")`; bg.style.backgroundColor = GROUND[k]; show("place"); bgX = Math.round(-(bg.clientHeight * .6 * 4 / 3 - bg.clientWidth) / 2); bg.style.backgroundPositionX = bgX + "px"; void bg.offsetWidth; bg.style.transition = "";
+  $("placeName").textContent = PLACES[k].name;
+  msg(`來到${PLACES[k].name}了，往前走走看吧！`);
+  show("place");
+}
+$("walkBtn").onclick = async () => {
+  if (walking || E) return; walking = true; $("walkBtn").disabled = true;
+  ac(); SFX.step();
+  bgX -= 150; $("bg").style.backgroundPositionX = bgX + "px";
+  const w = $("bgWrap"); w.classList.remove("bob"); void w.offsetWidth; w.classList.add("bob");
+  sinceEnc++;
+  await sleep(540);
+  const p = Math.min(.9, .22 + .2 * (sinceEnc - 1));
+  if (Math.random() < p) startEnc(); else msg(pick(PLACES[curPlace].lines));
+  walking = false; $("walkBtn").disabled = false;
+};
+
+/* ---------- 遇到小吃怪 ---------- */
+let E = null, raf = 0;
+function pickMon(place) {
+  const list = MONS.filter(m => m.place === place);
+  const ws = list.map(m => RAR[m.r].w * (S.c[m.id] ? 1 : 1.6));
+  let x = Math.random() * ws.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < list.length; i++) { x -= ws[i]; if (x <= 0) return list[i]; }
+  return list[list.length - 1];
+}
+function resetStage() {
+  const mon = $("mon"); mon.style.transition = "none"; mon.style.transform = ""; mon.style.opacity = "1"; mon.classList.remove("run"); void mon.offsetWidth; mon.style.transition = "";
+  const bag = $("bag"); bag.style.transition = "none"; bag.style.opacity = "0"; bag.style.transform = "translate(0,170%) scale(.7)";
+  $("ring").style.opacity = "1";
+  document.querySelectorAll(".spark").forEach(s => s.remove());
+}
+function startEnc() {
+  const m = pickMon(curPlace), gold = Math.random() < GOLD_RATE;
+  E = { m, gold, fails: 0, busy: false, t0: performance.now(), r: RMAX };
+  resetStage();
+  $("mon").innerHTML = art(m.id); $("mon").className = gold ? "gold" : "";
+  $("encName").textContent = (gold ? "金色" : "") + m.name;
+  const rr = $("encRar"); rr.textContent = gold ? "金色！" : RAR[m.r].n; rr.className = "rar " + (gold ? "rg" : "r" + m.r);
+  $("encMsg").textContent = `${PLACES[curPlace].hide}跳出一隻${gold ? "金色的" : ""}${m.name}！`;
+  $("enc").hidden = false; $("place").classList.add("meet"); $("throwBtn").disabled = false;
+  gold ? SFX.gold() : SFX.appear();
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(ringLoop);
+}
+function ringLoop(now) {
+  if (!E) return;
+  if (!E.busy) {
+    const T = RAR[E.m.r].T * (E.gold ? .85 : 1), t = ((now - E.t0) % T) / T;
+    E.r = RMAX - (RMAX - RMIN) * t;
+    const c = $("ringC"); c.setAttribute("r", E.r.toFixed(2));
+    c.setAttribute("stroke", t > .8 ? "#7CFC6A" : t > .55 ? "#ffd23f" : "#fff");
+  }
+  raf = requestAnimationFrame(ringLoop);
+}
+function burst() {
+  const st = $("stage");
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement("span"); s.className = "spark"; s.textContent = i % 3 ? "✦" : "★";
+    const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 70;
+    s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 30 + "px");
+    st.appendChild(s);
+  }
+}
+async function doThrow() {
+  if (!E || E.busy) return; E.busy = true; $("throwBtn").disabled = true; ac();
+  const q = clamp((RMAX - E.r) / (RMAX - RMIN));
+  $("ring").style.opacity = "0";
+  let p = RAR[E.m.r].base * (E.gold ? .8 : 1) * (.25 + .75 * q) + (q > .88 ? .15 : 0);
+  const ok = Math.random() < Math.min(.98, p);
+  $("encMsg").textContent = q > .88 ? "完美！" : q > .6 ? "不錯！" : "有點早…";
+  const bag = $("bag"), bs = bag.querySelector("svg"), mon = $("mon");
+  bag.style.transition = "none"; bag.style.opacity = "1"; bag.style.transform = "translate(0,170%) scale(.7) rotate(0deg)"; void bag.offsetWidth;
+  bag.style.transition = "transform .45s cubic-bezier(.25,.8,.4,1)"; bag.style.transform = "translate(0,-10%) scale(1) rotate(720deg)";
+  SFX.throw(); await sleep(470);
+  mon.style.transform = "scale(.08) translateY(-40%)"; mon.style.opacity = "0"; SFX.suck(); await sleep(340);
+  bag.style.transition = "transform .3s cubic-bezier(.5,0,.75,0)"; bag.style.transform = "translate(0,75%) scale(1) rotate(720deg)"; await sleep(320);
+  bag.style.transition = "transform .12s"; bag.style.transform = "translate(0,68%) scale(1.05,.92) rotate(720deg)"; await sleep(130);
+  bag.style.transform = "translate(0,75%) scale(1) rotate(720deg)"; await sleep(250);
+  const shakes = ok ? 3 : 1 + Math.floor(Math.random() * 2);
+  for (let i = 0; i < shakes; i++) {
+    if (!E) return;
+    $("encMsg").textContent = "…".repeat(i + 1);
+    bs.classList.remove("shake"); void bs.offsetWidth; bs.classList.add("shake"); SFX.tick();
+    await sleep(500); await sleep(300);
+  }
+  if (!E) return;
+  if (ok) return caught();
+  bag.style.transition = "transform .25s, opacity .25s"; bag.style.transform = "translate(0,75%) scale(1.5) rotate(720deg)"; bag.style.opacity = "0";
+  mon.style.transform = ""; mon.style.opacity = "1";
+  SFX.fail();
+  E.fails++;
+  if (E.fails >= 3) {
+    $("encMsg").textContent = "牠掙脫了…";
+    await sleep(600); if (!E) return;
+    mon.classList.add("run"); $("encMsg").textContent = `${E.m.name}溜走了，下次再來找牠！`;
+    await sleep(1500); endEnc("繼續往前走吧！"); return;
+  }
+  $("encMsg").textContent = pick(["掙脫了！再丟一次", "差一點點！", "跑出來了！再試試"]) + `（還有 ${3 - E.fails} 次機會）`;
+  await sleep(350); if (!E) return;
+  E.t0 = performance.now(); $("ring").style.opacity = "1"; E.busy = false; $("throwBtn").disabled = false;
+}
+async function caught() {
+  const { m, gold } = E;
+  burst(); gold ? SFX.gold() : SFX.ok();
+  $("encMsg").textContent = `抓到${m.name}了！`;
+  const isNew = !S.c[m.id], rec = S.c[m.id] || { n: 0, g: 0, f: today() };
+  const newGold = gold && !rec.g;
+  rec.n++; if (gold) rec.g++; S.c[m.id] = rec; save(); keep();
+  await sleep(1000);
+  const head = isNew ? `<span class="badge${gold ? " g" : ""}">${gold ? "新的！還是金色的！" : "新的小吃怪！"}</span>`
+    : newGold ? `<span class="badge g">第一次抓到金色的！</span>` : `<span class="badge">又抓到一隻</span>`;
+  const m2 = modal(`${head}<div class="art ${gold ? "gold" : ""}">${art(m.id)}</div><div class="no">No.${m.no}</div><h3>${gold ? "金色" : ""}${m.name}</h3>
+    ${isNew || newGold ? `<p>${m.desc}</p>` : ""}<div class="meta">已經抓到 ${rec.n} 隻${rec.g ? `（金色 ${rec.g} 隻）` : ""}</div>
+    <button class="bigbtn" id="mOk">放進圖鑑</button>`);
+  m2.dataset.lock = "1";
+  $("mOk").onclick = () => { SFX.tap(); m2.dataset.lock = ""; closeModal(); endEnc(isNew ? "圖鑑多了一隻！繼續往前走吧" : "繼續往前走吧！"); };
+}
+function endEnc(t) {
+  E = null; cancelAnimationFrame(raf); $("enc").hidden = true; $("place").classList.remove("meet"); resetStage(); sinceEnc = 0;
+  msg(t || "繼續往前走吧！");
+}
+$("throwBtn").onclick = doThrow;
+$("stage").addEventListener("pointerdown", e => { e.preventDefault(); doThrow(); });
+$("leaveBtn").onclick = () => { if (!E || E.busy) return; SFX.tap(); endEnc("偷偷溜走了…繼續往前走吧"); };
+
+/* ---------- 圖鑑 ---------- */
+let dexFrom = "home";
+function openDex(from) { dexFrom = from; renderDex(); show("dex"); }
+function renderDex() {
+  const got = MONS.filter(m => S.c[m.id]).length;
+  $("dexCount").textContent = `${got} / ${MONS.length}`;
+  $("grid").innerHTML = MONS.map(m => {
+    const c = S.c[m.id];
+    return `<button class="cell" data-id="${m.id}"><span class="no">${m.no}</span>${c ? `<span class="cnt">×${c.n}</span>` : ""}${c && c.g ? `<span class="star">✨</span>` : ""}
+      <div class="art ${c ? "" : "sil"}">${art(m.id)}</div><div class="nm">${c ? m.name : "？？？"}</div></button>`;
+  }).join("");
+}
+$("dexBack").onclick = () => { SFX.tap(); if (dexFrom === "place") show("place"); else { renderHome(); show("home"); } };
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".cell"); if (!b) return;
+  const m = MONS.find(x => x.id === b.dataset.id), c = S.c[m.id];
+  SFX.tap();
+  if (!c) { toast(`還沒抓到，去${PLACES[m.place].name}找找看！`); return; }
+  detail(m, false);
+});
+function detail(m, goldView) {
+  const c = S.c[m.id];
+  modal(`<div class="art ${goldView ? "gold" : ""}">${art(m.id)}</div><div class="no">No.${m.no}</div><h3>${goldView ? "金色" : ""}${m.name}</h3>
+    <p>${m.desc}</p>
+    <div class="meta">出沒：${PLACES[m.place].name}　稀有度：${RAR[m.r].n}<br>抓到 ${c.n} 隻${c.g ? `（金色 ${c.g} 隻）` : ""}　第一次：${c.f}</div>
+    <div class="row">${c.g ? `<button class="ghost" style="background:#fff3c4" id="gBtn">${goldView ? "看一般版" : "✨ 看金色版"}</button>` : ""}<button class="bigbtn" id="dOk" style="font-size:17px;padding:11px">關閉</button></div>`);
+  $("dOk").onclick = () => { SFX.tap(); closeModal(); };
+  if (c.g) $("gBtn").onclick = () => { SFX.tap(); detail(m, !goldView); };
+}
+
+/* ---------- 備份 ---------- */
+const enc64 = o => "SNK1:" + btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+const dec64 = s => JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/^SNK1:/, "")))));
+$("bkOut").onclick = () => {
+  SFX.tap();
+  const code = enc64({ v: 1, c: S.c });
+  modal(`<h3>備份圖鑑</h3><div class="small">把下面這串字複製起來，存到記事本或傳給自己。換手機時用「讀回備份」貼上就好。</div>
+    <textarea id="bkTxt" readonly>${code}</textarea>
+    <div class="row"><button class="bigbtn" id="cpBtn" style="font-size:17px;padding:11px">複製</button><button class="ghost" id="bkClose" style="background:#f3e4cc">關閉</button></div>`);
+  $("bkClose").onclick = closeModal;
+  $("cpBtn").onclick = async () => {
+    const t = $("bkTxt"); let ok = false;
+    try { await navigator.clipboard.writeText(code); ok = true; } catch (e) { t.focus(); t.select(); t.setSelectionRange(0, 99999); try { ok = document.execCommand("copy"); } catch (e2) {} }
+    toast(ok ? "複製好了！" : "請長按文字框，選「全選」再複製");
+  };
+};
+$("bkIn").onclick = () => {
+  SFX.tap();
+  modal(`<h3>讀回備份</h3><div class="small">把之前複製的那串字貼在下面。<br><b>注意：會用備份取代現在的圖鑑。</b></div>
+    <textarea id="inTxt" placeholder="貼在這裡（SNK1: 開頭）"></textarea>
+    <div class="row"><button class="bigbtn" id="inOk" style="font-size:17px;padding:11px">讀回</button><button class="ghost" id="inClose" style="background:#f3e4cc">取消</button></div>`);
+  $("inClose").onclick = closeModal;
+  $("inOk").onclick = () => {
+    let d; try { d = dec64($("inTxt").value); } catch (e) {}
+    if (!d || typeof d.c !== "object") { toast("這串字看不懂，再確認一次"); return; }
+    const n = Object.keys(d.c).filter(k => MONS.some(m => m.id === k)).length;
+    if (!confirm(`備份裡有 ${n} 種小吃怪。要用它取代現在的圖鑑嗎？`)) return;
+    S.c = d.c; save(); closeModal(); renderDex(); renderHome(); toast("讀回好了！");
+  };
+};
+
+renderHome();
+</script>
+</body>
+</html>
