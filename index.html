@@ -388,6 +388,14 @@ footer { margin-top: 30px; text-align: center; color: var(--soft); }
   background: rgba(201, 64, 74, .92); color: #fff3d6; font-size: 14px; letter-spacing: .1em; box-shadow: 0 2px 4px rgba(79, 58, 45, .2);
   -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px)); }
 .xm-tape::before, .xm-tape::after { content: ""; }
+/* 12/7 有英文版的遊戲：「開始玩」旁邊放深藍「English」鈕，點了直接進英文版 */
+.play-row { margin-top: auto; display: flex; align-items: center; gap: 6px; }
+.play-row .play { margin-top: 0; }
+.plays + .play-row { margin-top: 4px; }
+.en-sticker { padding: 4px 12px; border-radius: 999px; background: #2f5d7c; color: #fffaf0; font-size: 14px; white-space: nowrap; cursor: pointer; }
+.en-sticker:hover { background: #3a6f93; }
+.en-sticker:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+@media (max-width: 559px) { .play-row { gap: 5px; } .en-sticker { padding: 4px 10px; font-size: 13px; } }
 /* 三角旗（C） */
 .bunting { position: relative; max-width: 560px; height: 44px; margin: -4px auto -14px; pointer-events: none; }
 .bunting svg { width: 100%; height: 100%; overflow: visible; }
@@ -457,6 +465,18 @@ document.addEventListener("click", function (e) {
   else label = a.classList.contains("bar-coffee") ? "按贊助：首頁上方" : "按贊助：首頁下方";
   if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: label, title: label, event: true });
 }, true);
+// 12/7 卡片上的 English 貼紙：不走卡片本身的中文版連結，直接進英文版
+function goEn(e) {
+  var s = e.target.closest && e.target.closest(".en-sticker");
+  if (!s) return;
+  if (e.type === "keydown" && e.key !== "Enter" && e.key !== " ") return;
+  e.preventDefault(); e.stopPropagation();
+  var name = s.closest(".game").querySelector("h2").textContent.trim(), label = "按英文版貼紙：" + name;
+  if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: label, title: label, event: true });
+  setTimeout(function () { location.href = s.dataset.href; }, 150);
+}
+document.addEventListener("click", goEn);
+document.addEventListener("keydown", goEn);
 </script>
 <div class="topbar">
   <span class="tag"><svg class="paw" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="16" rx="5.4" ry="4.4"/><ellipse cx="5.4" cy="10" rx="2.2" ry="2.7"/><ellipse cx="9.6" cy="6.2" rx="2.2" ry="2.7"/><ellipse cx="14.4" cy="6.2" rx="2.2" ry="2.7"/><ellipse cx="18.6" cy="10" rx="2.2" ry="2.7"/></svg><span class="tag-text"><span class="t-more">貓咪頻道的</span>紓壓小遊戲</span></span>
@@ -499,7 +519,7 @@ document.addEventListener("click", function (e) {
         <span class="by">Daisy<span class="badge new">NEW</span></span>
         <h2>裝飾聖誕樹</h2>
         <p>掛彩球、小燈、拐杖糖和薑餅人，放上星星再點燈，聽著音樂盒慢慢布置，做好存成卡片送朋友！</p>
-        <span class="play">開始玩</span>
+        <span class="play-row"><span class="play">開始玩</span><span class="en-sticker" role="link" tabindex="0" data-href="tree-en/" aria-label="Play in English">English</span></span>
       </div>
     </a>
     <a class="game" href="corn/">
@@ -1197,7 +1217,7 @@ document.addEventListener("click", function (e) {
       if (n == null || n < 100) return; // 11/10 她說從百位就顯示（原本滿 1,000）
       const s = document.createElement("span");
       s.className = "plays"; s.textContent = "🎮 " + fmt(n) + " 人來玩過";
-      const play = a.querySelector(".play");
+      const play = a.querySelector(".play-row") || a.querySelector(".play");   // 12/7 有 English 鈕的卡片，人數放在整排上面
       play.parentNode.insertBefore(s, play);
     });
   });
