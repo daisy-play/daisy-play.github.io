@@ -24,6 +24,10 @@
   #title { cursor: pointer; left: 148px; }   /* 11-29 左邊讓給回遊戲首頁 */
   @media (max-width: 420px) { #title::after { content: none !important; } }
   #title::after { content: "・小教室"; color: #C9302C; font-size: 12.5px; letter-spacing: .06em; }
+  /* 12-07 英文版：右上音樂鈕左邊加「EN」（英文版換成「中文」），兩版互切；手機上標題縮一點才放得下 */
+  #toEn, #toZh { right: 94px; text-decoration: none; color: #5A3A24; font-size: 12.5px; font-weight: 700; letter-spacing: .02em; }
+  @media (max-width: 420px) { #title { left: 140px; font-size: 13.5px; padding: 6px 10px; letter-spacing: .04em; } }
+  @media (max-width: 380px) { #title { left: 138px; font-size: 12.5px; padding: 6px 8px; letter-spacing: 0; } }
   #tip b { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: #C9302C; color: #FFF6E8; font-weight: normal; font-size: 12px; letter-spacing: .1em; }
   #tip .nx { float: right; margin: -2px -4px 0 6px; border: 0; background: none; font-size: 12px; color: #A0704A; padding: 2px 4px; }
   #hint { position: absolute; z-index: 3; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: rgba(90,58,36,.82); color: #FFF4E2;
@@ -103,6 +107,7 @@ document.addEventListener("click", function (e) {
   <div id="title">做聖誕蛋糕</div>
   <button class="rb" id="music" aria-label="背景音樂開關"></button>
   <button class="rb" id="mute" aria-label="聲音開關"></button>
+  <a class="rb" id="toEn" href="../cake-en/" data-gc="・切英文版" aria-label="English version" title="English version">EN</a>
   <div id="tip"><button class="nx" id="tipNext">下一則 ›</button><b>生活貓小教室</b><span id="tipText"></span></div>
   <div id="hint"></div>
   <div id="panel">
