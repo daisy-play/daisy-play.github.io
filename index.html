@@ -511,6 +511,15 @@ document.addEventListener("keydown", goEn);
 
   <h2 class="soon-title play-title"><span>來玩吧！</span></h2>
   <div class="games">
+    <a class="game" href="jelly/">
+      <img src="images/jelly.jpg" width="720" height="597" alt="「燒仙草」標題，騎樓小攤上一大鍋黑亮的熱仙草，賓士貓生活貓的手拿木杓畫圈攪，旁邊藍花碗裡的料從下往上疊了 10 層，紅紙寫著「疊 10 層！」，下面一排料盆">
+      <div class="info">
+        <span class="by">生活貓<span class="badge new">NEW</span></span>
+        <h2>燒仙草</h2>
+        <p>冬天騎樓的燒仙草攤！畫圈攪到剛好、舀一碗，照客人點的料從下往上疊，疊錯不算錢，收攤前你能疊多高？</p>
+        <span class="play">開始玩</span>
+      </div>
+    </a>
     <a class="game" href="distill/">
       <img src="images/distill.jpg" width="720" height="597" alt="「顧好火候！」標題，紅磚蒸餾間裡燒著柴火的大蒸餾鍋，左邊溫度計指在綠色「剛好」區，右邊酒一滴滴流進寫著高粱的酒甕，戴帽子的旅遊貓拿著木杓">
       <div class="info">
@@ -533,7 +542,7 @@ document.addEventListener("keydown", goEn);
     <a class="game" href="corn/">
       <img src="images/corn.jpg" width="720" height="597" alt="「刷醬烤玉米」標題，掛著紅燈籠和乾玉米的攤子，烤架上排著金黃、刷了醬和一支辣的烤玉米，戴斗笠、穿橄欖綠圍裙的賓士貓生活貓拿著刷子">
       <div class="info">
-        <span class="by">生活貓<span class="badge new">NEW</span></span>
+        <span class="by">生活貓</span>
         <h2>刷醬烤玉米</h2>
         <p>傍晚山路邊開攤！沾醬在玉米上刷三層，閃閃發亮就交給客人，要辣的再刷辣醬，小心火爆起來烤焦，收攤前你能賺多少？</p>
         <span class="play">開始玩</span>
@@ -1254,7 +1263,7 @@ document.addEventListener("keydown", goEn);
   // 感謝燈條（11-28 她說）：用網站上真的數字說謝謝——以前到現在的敲碗總數、所有遊戲打開總數（餵貓的在貓咪食堂那段）
   // 下架的問號卡敲碗、首頁沒放卡片的遊戲也算：新的問號卡、新遊戲上首頁會自己加進來；只放試玩網址的新遊戲要加進 ALL_GAMES
   const OLD_KNOCKS = ["art-1115", "english-1115", "english-1117", "fat-1119", "guest-1120", "guest-1122", "guest-1124", "guest-1126", "guest-1128", "guest-1130", "guest-1201", "guest-1203", "guest-1204", "guest-1205", "handmade-1111", "handmade-1116", "handmade-1118", "travel-1113", "travel-1116", "xmas-art", "xmas-handmade", "xmas-travel"];
-  const ALL_GAMES = ["beads", "blocks", "boba", "buttons", "cake", "catch", "cellar", "claim", "color", "corn", "dinner", "distill", "dry", "gift", "invoice", "litter", "market", "meow", "needle", "pack", "paint", "peas", "pop", "sausage", "sew", "shower", "snack", "sorghum", "stamp", "swat", "tree", "xray"];
+  const ALL_GAMES = ["beads", "blocks", "boba", "buttons", "cake", "catch", "cellar", "claim", "color", "corn", "dinner", "distill", "dry", "gift", "invoice", "jelly", "litter", "market", "meow", "needle", "pack", "paint", "peas", "pop", "sausage", "sew", "shower", "snack", "sorghum", "stamp", "swat", "tree", "xray"];
   const uniq = (a) => a.filter((x, i) => a.indexOf(x) === i);
   const sumOf = (paths) => Promise.all(paths.map(getCount)).then((ns) => ns.reduce((a, n) => a + (n || 0), 0));
   const playsAll = Promise.all(uniq(ALL_GAMES.concat([...document.querySelectorAll("a.game[href]")].map((a) => a.getAttribute("href").replace(/\/$/, "")))).map((s) => "/" + s + "/").map(getCount));   // 慶祝燈條和感謝燈條共用，不多抓
