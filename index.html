@@ -511,6 +511,16 @@ document.addEventListener("keydown", goEn);
 
   <h2 class="soon-title play-title"><span>來玩吧！</span></h2>
   <div class="games">
+    <a class="game xm" href="mirror/">
+      <img src="images/mirror.jpg" width="720" height="597" alt="「畫一張聖誕卡」紅色標題牌，下面寫「左右對稱，你畫得出來嗎？」，牛皮紙牆前，戴紅貝雷帽和圓眼鏡的白貓藝術貓拿著紅蠟筆說「右半邊換你畫！」，旁邊一張聖誕卡，左半邊的聖誕樹已經畫好上色，右半邊只用蠟筆畫了一半的線">
+      <div class="info">
+        <span class="xm-tape">聖誕節</span>
+        <span class="by">藝術貓<span class="badge new">NEW</span></span>
+        <h2>畫一張聖誕卡</h2>
+        <p>卡片左半邊畫好了，右半邊換你畫！越對稱分數越高，偶爾有稀有卡片分數 ×2，60 秒你能畫幾張？</p>
+        <span class="play">開始玩</span>
+      </div>
+    </a>
     <a class="game xm" href="gift/">
       <img src="images/gift.jpg" width="720" height="597" alt="「包聖誕禮物」紅毛氈標題，下面寫「你的眼力準不準？」，綠色方格桌上一個包好的紅色雪花禮物盒、綁著綠緞帶蝴蝶結，右邊紙剪太長鼓了一大包，左上的小黃雞冒汗問「這是包粽子嗎？」，右上戴聖誕帽的橘貓手作貓笑著說「包得很有誠意！」，中間掛著一排彩色小燈">
       <div class="info">
@@ -533,7 +543,7 @@ document.addEventListener("keydown", goEn);
     <a class="game" href="jelly/">
       <img src="images/jelly.jpg" width="720" height="597" alt="「燒仙草」標題，騎樓小攤上一大鍋黑亮的熱仙草，賓士貓生活貓的手拿木杓畫圈攪，旁邊藍花碗裡的料從下往上疊了 8 層，奶油色小牌寫著「疊 8 層！」，下面一排料盆裝著芋圓、地瓜圓、紅豆、花生、粉圓">
       <div class="info">
-        <span class="by">生活貓<span class="badge new">NEW</span></span>
+        <span class="by">生活貓</span>
         <h2>燒仙草</h2>
         <p>冬天騎樓的燒仙草攤！畫圈攪到剛好、舀一碗，照客人點的料從下往上疊，疊錯不算錢，收攤前你能疊多高？</p>
         <span class="play">開始玩</span>
@@ -816,16 +826,6 @@ document.addEventListener("keydown", goEn);
         <h2>神秘聖誕遊戲</h2>
         <p>雪夜裡，旅遊貓背著大袋子悄悄出門了…上架那天就知道囉！</p>
         <div class="knock-row"><button class="knock" type="button" data-knock="xmas-travel" data-name="旅遊貓 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
-      </div>
-    </div>
-
-    <div class="game soon xq">
-      <div class="mystery" style="--tint:#f3d9d6"><span class="q">?</span><span class="tape">即將上架</span></div>
-      <div class="info">
-        <span class="by">藝術貓</span>
-        <h2>神秘聖誕遊戲</h2>
-        <p>藝術貓鋪開一張白紙，想寄給很重要的人…上架那天就知道囉！</p>
-        <div class="knock-row"><button class="knock" type="button" data-knock="xmas-art" data-name="藝術貓 聖誕"><span class="bowl" aria-hidden="true">🥣</span>敲碗</button><span class="knock-n" aria-live="polite"></span></div>
       </div>
     </div>
 
@@ -1262,7 +1262,7 @@ document.addEventListener("keydown", goEn);
   // 感謝燈條（11-28 她說）：用網站上真的數字說謝謝——以前到現在的敲碗總數、所有遊戲打開總數（餵貓的在貓咪食堂那段）
   // 下架的問號卡敲碗、首頁沒放卡片的遊戲也算：新的問號卡、新遊戲上首頁會自己加進來；只放試玩網址的新遊戲要加進 ALL_GAMES
   const OLD_KNOCKS = ["art-1115", "english-1115", "english-1117", "fat-1119", "guest-1120", "guest-1122", "guest-1124", "guest-1126", "guest-1128", "guest-1130", "guest-1201", "guest-1203", "guest-1204", "guest-1205", "guest-1215", "handmade-1111", "handmade-1116", "handmade-1118", "travel-1113", "travel-1116", "xmas-art", "xmas-handmade", "xmas-travel"];
-  const ALL_GAMES = ["beads", "blocks", "boba", "buttons", "cake", "catch", "cellar", "claim", "color", "corn", "dinner", "distill", "dry", "gift", "invoice", "jelly", "litter", "market", "meow", "needle", "pack", "paint", "peas", "pop", "sausage", "sew", "shower", "snack", "sorghum", "stamp", "swat", "tree", "xray"];
+  const ALL_GAMES = ["beads", "blocks", "boba", "buttons", "cake", "catch", "cellar", "claim", "color", "corn", "dinner", "distill", "dry", "gift", "invoice", "jelly", "litter", "market", "meow", "mirror", "needle", "pack", "paint", "peas", "pop", "sausage", "sew", "shower", "snack", "sorghum", "stamp", "swat", "tree", "xray"];
   const uniq = (a) => a.filter((x, i) => a.indexOf(x) === i);
   const sumOf = (paths) => Promise.all(paths.map(getCount)).then((ns) => ns.reduce((a, n) => a + (n || 0), 0));
   const playsAll = Promise.all(uniq(ALL_GAMES.concat([...document.querySelectorAll("a.game[href]")].map((a) => a.getAttribute("href").replace(/\/$/, "")))).map((s) => "/" + s + "/").map(getCount));   // 慶祝燈條和感謝燈條共用，不多抓

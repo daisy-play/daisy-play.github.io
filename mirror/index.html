@@ -7,14 +7,14 @@
 document.addEventListener("click", function (e) {
   if (!e.target.closest || location.hash === "#test") return;
   var label;
-  if (e.target.closest('a[href*="ecpay.com.tw"]')) label = "按贊助：對稱聖誕卡";
-  else if (e.target.closest('a[href*="threads.com"]')) label = "追蹤脆：對稱聖誕卡";   // 11/29：結算的追蹤我的脆
-  else if (e.target.closest(".siteMore")) label = "玩其他遊戲：對稱聖誕卡";   // 11/18：記下來，才知道多少人按
-  else if (e.target.closest(".recGame")) label = "玩推薦：對稱聖誕卡→" + (e.target.closest(".recGame").getAttribute("data-rec") || "首頁");
+  if (e.target.closest('a[href*="ecpay.com.tw"]')) label = "按贊助：畫一張聖誕卡";
+  else if (e.target.closest('a[href*="threads.com"]')) label = "追蹤脆：畫一張聖誕卡";   // 11/29：結算的追蹤我的脆
+  else if (e.target.closest(".siteMore")) label = "玩其他遊戲：畫一張聖誕卡";   // 11/18：記下來，才知道多少人按
+  else if (e.target.closest(".recGame")) label = "玩推薦：畫一張聖誕卡→" + (e.target.closest(".recGame").getAttribute("data-rec") || "首頁");
   else {
     var b = e.target.closest("#go,#again,#cardAgain,#startBtn,#againBtn,[data-gc]");
     if (!b || b.disabled) return;
-    label = "開始玩：對稱聖誕卡" + (b.getAttribute("data-gc") || "");   // 11/10：data-gc 加在後面（例：拼豆的慢慢做）
+    label = "開始玩：畫一張聖誕卡" + (b.getAttribute("data-gc") || "");   // 11/10：data-gc 加在後面（例：拼豆的慢慢做）
   }
   (function send(n) {
     if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: label, title: label, event: true });
@@ -57,7 +57,7 @@ document.addEventListener("click", function (e) {
 .recGame b { font-weight: 400; font-size: calc(var(--u) * 29); }
 .recGame:focus-visible { outline: calc(var(--u) * 4) solid #6e4c38; outline-offset: calc(var(--u) * 3); }
 </style>
-<title>對稱聖誕卡</title>
+<title>畫一張聖誕卡</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
@@ -98,6 +98,7 @@ body {
 .veil h1 span:nth-child(3) { color: #9cc48a; }
 .veil h1 span:nth-child(4) { color: #8db4e2; }
 .veil h1 span:nth-child(5) { color: var(--cream); }
+.veil h1 span:nth-child(6) { color: #e0685a; }
 .tag {
   margin: calc(var(--u) * -6) 0 0; font-size: calc(var(--u) * 32); letter-spacing: .2em; color: var(--ink);
   border: calc(var(--u) * 4) solid var(--ink); padding: calc(var(--u) * 6) calc(var(--u) * 22); transform: rotate(-2deg);
@@ -146,7 +147,7 @@ body {
 
     <div id="startScreen" class="veil">
       <a class="homeLink" href="../">‹ 回遊戲首頁</a>
-      <h1><span>對</span><span>稱</span><span>聖</span><span>誕</span><span>卡</span></h1>
+      <h1><span>畫</span><span>一</span><span>張</span><span>聖</span><span>誕</span><span>卡</span></h1>
       <p class="tag">藝術貓畫室</p>
       <img id="startArt" alt="藝術貓拿著蠟筆，旁邊一張只畫了左半邊的聖誕樹卡片">
       <ul class="how">
